@@ -1,9 +1,9 @@
 import matplotlib
 
-from ...util.plot.axes import init_axes
 from ...util.classification import AIOCG as AIOCGClassifier
-from ...util.meta import sphinx_doi_link, update_docstring_references, subkwargs
 from ...util.log import Handle
+from ...util.meta import update_docstring_references
+from ...util.plot.axes import init_axes
 
 logger = Handle(__name__)
 
@@ -18,8 +18,8 @@ def AIOCG(
     **kwargs,
 ) -> matplotlib.axes.Axes:
     """
-     IOCG alteration discrimination diagram for main IOCG alteration types (Na, Ca-Fe, K-Fe and K)
-     from Montreuil et al. (2013) [#ref_1]_ to an axes.
+    IOCG alteration discrimination diagram for main IOCG alteration types (Na, Ca-Fe, K-Fe and K)
+    from Montreuil et al. (2013) [#ref_1]_ to an axes.
 
     Parameters
     ----------
@@ -36,25 +36,18 @@ def AIOCG(
 
     References
     -----------
-    .. [#ref_1] Montreuil J F, Corriveau L, and Grunsky E C (2013). Compositional data analysis of hydrothermal
-    alteration in IOCG systems, Great Bear magmatic zone, Canada: to each alteration type its own geochemical signature.
-            Geochemistry: Exploration, Environment, Analysis, 13 (4):229-247.
-            doi:{Montreuil2013}
+    .. [#ref_1] Montreuil, J. F., Corriveau, L., and Grunsky, E. C.(2013).
+          Compositional data analysis of hydrothermal alteration in IOCG systems,
+          Great Bear magmatic zone, Canada: to each alteration type its own geochemical signature.
+          Geochemistry: Exploration, Environment, Analysis, 13 (4):229-247.
+          doi: `<https://dx.doi.org/10.1144/geochem2011-101>`__
     """
     ax = init_axes(ax=ax, **kwargs)
 
     clf = AIOCGClassifier()
 
-    ax = clf.add_to_axes(
-        ax=ax, color=color, add_labels=add_labels, **kwargs
-    )
+    ax = clf.add_to_axes(ax=ax, color=color, add_labels=add_labels, **kwargs)
 
     if relim:
         ax.set(xlim=clf.lims["xlim"], ylim=clf.lims["ylim"])
     return ax
-
-
-
-AIOCG.__doc__ = AIOCG.__doc__.format(
-    Montreuil2013=sphinx_doi_link("10.1144/geochem2011-101")
-)

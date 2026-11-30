@@ -377,6 +377,7 @@ class PolygonClassifier:
             ax.set(**{f"{a}label": var for a, var in self.axes.items()})
         return ax
 
+
 class AIOCG(PolygonClassifier):
     """
     AIOCG Diagram classifier from Montreuil et al. (2013) [#ref_1]_.
@@ -399,34 +400,30 @@ class AIOCG(PolygonClassifier):
 
     References
     -----------
-    .. [#ref_1] Montreuil J F, Corriveau L, and Grunsky E C (2013). Compositional data analysis of hydrothermal
-    alteration in IOCG systems, Great Bear magmatic zone, Canada: to each alteration type its own geochemical signature.
-            Geochemistry: Exploration, Environment, Analysis, 13 (4):229-247.
-            doi:{Montreuil2013}
+    .. [#ref_1] Montreuil, J. F., Corriveau, L., and Grunsky, E. C.(2013).
+          Compositional data analysis of hydrothermal alteration in IOCG systems,
+          Great Bear magmatic zone, Canada: to each alteration type its own geochemical signature.
+          Geochemistry: Exploration, Environment, Analysis, 13 (4):229-247.
+          doi:{Montreuil2013}
     """
 
     @update_docstring_references
     def __init__(self, **kwargs):
-        src = (
-                pyrolite_datafolder(subfolder="models")
-                / "AIOCG"
-                / f"config.json"
-        )
+        src = pyrolite_datafolder(subfolder="models") / "AIOCG" / "config.json"
         with open(src, "r") as f:
             config = json.load(f)
         self.minerals = config.pop("minerals", {})
         super().__init__(**{**config, **kwargs})
 
-
     def add_to_axes(
-            self,
-            ax=None,
-            fill=False,
-            axes_scale=1.0,
-            add_labels=False,
-            label_at_centroid=True,
-            add_minerals: bool = True,
-            **kwargs
+        self,
+        ax=None,
+        fill=False,
+        axes_scale=1.0,
+        add_labels=False,
+        label_at_centroid=True,
+        add_minerals: bool = True,
+        **kwargs,
     ) -> matplotlib.axes.Axes:
         """
         Add the AIOCG fields from the classifier to an axis.
@@ -509,21 +506,70 @@ class AIOCG(PolygonClassifier):
             )
 
             akw = dict(
-                    textcoords="offset points",
-                    fontsize=kwargs.get("fontsize", 9) - 2,
-                    annotation_clip=False,
-                )
-            ax.annotate("Actinolite", m["Actinolite"], xytext=(-4, 0), ha="right", va="top", **akw)
-            ax.annotate("Albite", m["Albite"], xytext=(4, 0), ha="left", va="top", **akw)
-            ax.annotate("Almandine", m["Almandine"], xytext=(0, -2), ha="left", va="top", **akw)
-            ax.annotate("Biotite (annite)", m["Biotite (annite)"], xytext=(0, 6), ha="center", va="bottom", **akw)
-            ax.annotate("Diopside", m["Diopside"], xytext=(-4, 0), ha="right", va="top", **akw)
-            ax.annotate("Fe-actinolite", m["Fe-actinolite"], xytext=(-2, 0), ha="right", va="top", **akw)
-            ax.annotate("Fe-chlorite", m["Fe-chlorite (chamosite)"], xytext=(0, 6), ha="center", va="bottom", **akw)
-            ax.annotate("Magnetite\nHematite", m["Magnetite/Hematite"], xytext=(4, 0), ha="left", va="bottom", **akw)
-            ax.annotate("K-feldspar", m["K-feldspar"], xytext=(0, 6), ha="center", va="bottom", **akw)
+                textcoords="offset points",
+                fontsize=kwargs.get("fontsize", 9) - 2,
+                annotation_clip=False,
+            )
+            ax.annotate(
+                "Actinolite",
+                m["Actinolite"],
+                xytext=(-4, 0),
+                ha="right",
+                va="top",
+                **akw,
+            )
+            ax.annotate(
+                "Albite", m["Albite"], xytext=(4, 0), ha="left", va="top", **akw
+            )
+            ax.annotate(
+                "Almandine", m["Almandine"], xytext=(0, -2), ha="left", va="top", **akw
+            )
+            ax.annotate(
+                "Biotite (annite)",
+                m["Biotite (annite)"],
+                xytext=(0, 6),
+                ha="center",
+                va="bottom",
+                **akw,
+            )
+            ax.annotate(
+                "Diopside", m["Diopside"], xytext=(-4, 0), ha="right", va="top", **akw
+            )
+            ax.annotate(
+                "Fe-actinolite",
+                m["Fe-actinolite"],
+                xytext=(-2, 0),
+                ha="right",
+                va="top",
+                **akw,
+            )
+            ax.annotate(
+                "Fe-chlorite",
+                m["Fe-chlorite (chamosite)"],
+                xytext=(0, 6),
+                ha="center",
+                va="bottom",
+                **akw,
+            )
+            ax.annotate(
+                "Magnetite\nHematite",
+                m["Magnetite/Hematite"],
+                xytext=(4, 0),
+                ha="left",
+                va="bottom",
+                **akw,
+            )
+            ax.annotate(
+                "K-feldspar",
+                m["K-feldspar"],
+                xytext=(0, 6),
+                ha="center",
+                va="bottom",
+                **akw,
+            )
 
         return ax
+
 
 @update_docstring_references
 class TAS(PolygonClassifier):
@@ -1010,6 +1056,7 @@ class Herron(PolygonClassifier):
         poly_config = {**config, **kwargs}
         super().__init__(**poly_config)
 
+
 @update_docstring_references
 class Magnetite(PolygonClassifier):
     """
@@ -1101,11 +1148,15 @@ class Magnetite(PolygonClassifier):
         classes = [k for (k, cfg) in self.fields.items() if cfg["poly"]]
         inside = np.array(
             [
-                matplotlib.path.Path(np.log10(_read_poly(self.fields[k]["poly"]))).contains_points(X)
+                matplotlib.path.Path(
+                    np.log10(_read_poly(self.fields[k]["poly"]))
+                ).contains_points(X)
                 for k in classes
             ]
         ).T
-        out = pd.Series(np.array(classes, dtype=object)[inside.argmax(axis=1)], index=idx)
+        out = pd.Series(
+            np.array(classes, dtype=object)[inside.argmax(axis=1)], index=idx
+        )
         out[~inside.any(axis=1)] = "none"
         return out
 
@@ -1161,7 +1212,9 @@ class Magnetite(PolygonClassifier):
                 if cfg["poly"] and (which_ids is None or k in which_ids):
                     label = k if use_keys else cfg["name"][0]
                     verts = np.log10(np.array(_read_poly(cfg["poly"])) * rescale_by)
-                    x, y = 10 ** np.array(get_centroid(matplotlib.patches.Polygon(verts)))
+                    x, y = 10 ** np.array(
+                        get_centroid(matplotlib.patches.Polygon(verts))
+                    )
                     ax.annotate(
                         "\n".join(label.split()),
                         xy=(x, y),
@@ -1171,6 +1224,7 @@ class Magnetite(PolygonClassifier):
                         **subkwargs(kwargs, ax.annotate),
                     )
         return ax
+
 
 TAS.__doc__ = TAS.__doc__.format(
     LeBas1992=sphinx_doi_link("10.1007/BF01160698"),
@@ -1196,5 +1250,5 @@ AIOCG.__doc__ = AIOCG.__doc__.format(
 Magnetite.__doc__ = Magnetite.__doc__.format(
     DupuisBeaudoin2011=sphinx_doi_link("10.1007/s00126-011-0334-y"),
     Nadoll2011="{hdl} <https://hdl.handle.net/2292/7512>__",
-    Nadoll2014=sphinx_doi_link("10.1016/j.oregeorev.2013.12.013")
+    Nadoll2014=sphinx_doi_link("10.1016/j.oregeorev.2013.12.013"),
 )

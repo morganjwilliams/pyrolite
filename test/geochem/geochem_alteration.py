@@ -10,9 +10,9 @@ from pyrolite.geochem.alteration import (
     PIA,
     SAR,
     WIP,
+    AIOCG_xy,
     IshikawaAltIndex,
     SiTiIndex,
-    AIOCG_xy,
 )
 
 

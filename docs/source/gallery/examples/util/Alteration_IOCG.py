@@ -21,10 +21,10 @@ cols = ["K", "Na", "Ca", "Fe", "Mg", "Si", "Mn"]
 
 # cluster medians (molar cations, illustrative only)
 centres = {
-    "Na":    [0.02, 0.60, 0.20, 0.05, 0.02, 3.0, 0.005],
+    "Na": [0.02, 0.60, 0.20, 0.05, 0.02, 3.0, 0.005],
     "Ca-Fe": [0.05, 0.10, 0.80, 0.60, 0.20, 2.5, 0.05],
-    "K-Fe":  [0.60, 0.05, 0.10, 0.50, 0.15, 3.0, 0.02],
-    "K":     [0.80, 0.05, 0.05, 0.10, 0.05, 3.2, 0.01],
+    "K-Fe": [0.60, 0.05, 0.10, 0.50, 0.15, 3.0, 0.02],
+    "K": [0.80, 0.05, 0.05, 0.10, 0.05, 3.2, 0.01],
 }
 
 frames = []
@@ -33,8 +33,10 @@ for name, mu in centres.items():
     frames.append(pd.DataFrame(vals, columns=cols).assign(true=name))
 df = pd.concat(frames, ignore_index=True)
 
-df["(2Ca+5Fe+2Mn)/(2Ca+5Fe+2Mn+Mg+Si) molar"] = (2*df.Ca + 5*df.Fe + 2*df.Mn) / (2*df.Ca + 5*df.Fe + 2*df.Mn + df.Mg + df.Si)
-df["K/(K+Na+0.5Ca) molar"] = df.K / (df.K + df.Na + 0.5*df.Ca)
+df["(2Ca+5Fe+2Mn)/(2Ca+5Fe+2Mn+Mg+Si) molar"] = (2 * df.Ca + 5 * df.Fe + 2 * df.Mn) / (
+    2 * df.Ca + 5 * df.Fe + 2 * df.Mn + df.Mg + df.Si
+)
+df["K/(K+Na+0.5Ca) molar"] = df.K / (df.K + df.Na + 0.5 * df.Ca)
 ########################################################################################
 # We can visualise how this chemistry corresponds to the Alteration IOCG diagram:
 
@@ -42,7 +44,9 @@ cm = AIOCG()
 
 fig, ax = plt.subplots(1)
 cm.add_to_axes(ax, alpha=0.5, linewidth=0.5, zorder=-1, add_labels=True)
-df[["(2Ca+5Fe+2Mn)/(2Ca+5Fe+2Mn+Mg+Si) molar", "K/(K+Na+0.5Ca) molar"]].pyroplot.scatter(ax=ax, c="k", alpha=0.2, axlabels=False)
+df[
+    ["(2Ca+5Fe+2Mn)/(2Ca+5Fe+2Mn+Mg+Si) molar", "K/(K+Na+0.5Ca) molar"]
+].pyroplot.scatter(ax=ax, c="k", alpha=0.2, axlabels=False)
 fig.show()
 ########################################################################################
 # We can now classify this data according to the fields of the diagram, and
@@ -70,9 +74,9 @@ cm.add_to_axes(
     facecolor=[0.9, 0.8, 1.0],
 )
 cm.add_to_axes(ax, alpha=0.5, linewidth=0.5, zorder=-1, add_labels=True)
-df[["(2Ca+5Fe+2Mn)/(2Ca+5Fe+2Mn+Mg+Si) molar", "K/(K+Na+0.5Ca) molar"]].pyroplot.scatter(
-    ax=ax, c=df["AlterationFacies"], alpha=0.7, axlabels=False
-)
+df[
+    ["(2Ca+5Fe+2Mn)/(2Ca+5Fe+2Mn+Mg+Si) molar", "K/(K+Na+0.5Ca) molar"]
+].pyroplot.scatter(ax=ax, c=df["AlterationFacies"], alpha=0.7, axlabels=False)
 fig.show()
 
 
@@ -84,4 +88,3 @@ fig.show()
 #   IOCG systems, Great Bear magmatic zone, Canada: to each alteration type its own geochemical signature.
 #   Geochemistry: Exploration, Environment, Analysis, 13 (4): 229 - 247.
 #   `doi: 10.1144/geochem2011-101 <https://doi.org/10.1144/geochem2011-101>`__.
-
