@@ -12,6 +12,7 @@ from pyrolite.geochem.alteration import (
     WIP,
     IshikawaAltIndex,
     SiTiIndex,
+    AIOCG_xy,
 )
 
 
@@ -65,7 +66,6 @@ class TestAlterationIndicies(unittest.TestCase):
         df["CCPI"] = CCPI(df)
 
 
-
 class TestAIOCG_xy(unittest.TestCase):
     """Tests the AIOCG coordinate calculation."""
 
@@ -78,6 +78,7 @@ class TestAIOCG_xy(unittest.TestCase):
     def test_AIOCG_xy(self):
         df = self.df
         df.loc[:, "AIOCG_x"], df.loc[:, "AIOCG_y"] = AIOCG_xy(df)
+
 
 if __name__ == "__main__":
     unittest.main()
