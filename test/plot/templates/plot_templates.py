@@ -14,7 +14,8 @@ from pyrolite.plot.templates import (
     USDASoilTexture,
     pearceThNbYb,
     pearceTiNbYb,
-    AIOCG
+    AIOCG,
+    Magnetite
 )
 
 
@@ -98,8 +99,6 @@ class TestDiagramsGeneral(unittest.TestCase):
             plt.close(fig)
 
 class TestAIOCGPlot(unittest.TestCase):
-    def setUp(self):
-        pass
 
     def test_AIOCG_default(self):
         fig, axes = plt.subplots(1)
@@ -111,6 +110,29 @@ class TestAIOCGPlot(unittest.TestCase):
         for relim in [True, False]:
             with self.subTest(relim=relim):
                 ax = AIOCG(relim=relim)
+                
+    def tearDown(self):
+        plt.close("all")
+        
+class TestMagnetitePlot(unittest.TestCase):
+
+    def test_Magnetite_default(self):
+        fig, axes = plt.subplots(1)
+        for ax in [None, axes]:
+            for variant in [None, "TiV_CaAlMn", "TiV_NiCrMn"]:
+                with self.subTest(ax=ax, variant=variant):
+                    ax = Magnetite(ax, which_model=variant)
+
+    def test_Magnetite_variants(self):
+        fig, axes = plt.subplots(1)
+        for ax in [None, axes]:
+            with self.subTest(ax=ax):
+                ax = Magnetite(ax)
+
+    def test_Magnetite_relim(self):
+        for relim in [True, False]:
+            with self.subTest(relim=relim):
+                ax = Magnetite(relim=relim)
 
     def tearDown(self):
         plt.close("all")
