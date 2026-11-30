@@ -213,7 +213,7 @@ def CCPI(df: pd.DataFrame) -> pd.Series:
            alteration mineralogy and lithogeochemistry associated with
            volcanic-hosted massive sulfide deposits.
            Economic Geology 96:957-971.
-           doi:`10.2113/gsecongeo.96.5.957 <http://dx.doi.org/10.2113/gsecongeo.96.5.957>`__
+           doi: `10.2113/gsecongeo.96.5.957 <https://dx.doi.org/10.2113/gsecongeo.96.5.957>`__
 
     """
     if "FeO" in df.columns:
@@ -225,3 +225,26 @@ def CCPI(df: pd.DataFrame) -> pd.Series:
             / (df.MgO + df.FeO + df.Fe2O3 + df.Na2O + df.K2O)
         )
     return ccpi
+
+
+def AIOCG_xy(df: pd.DataFrame):
+    """
+
+    Alteration diagram coordinates for iron oxide-copper-gold mineralisation
+    system. (molecular) [#ref_1]_
+    Returns X,Y coordinates to plot in discriminant diagram scaled to the
+    400x600 dimension of the background
+
+    References
+    -----------
+    .. [#ref_1] Montreuil, J. F., Corriveau, L., and Grunsky, E. C.(2013).
+          Compositional data analysis of hydrothermal alteration in IOCG systems,
+          Great Bear magmatic zone, Canada: to each alteration type its own geochemical signature.
+          Geochemistry: Exploration, Environment, Analysis, 13 (4):229-247.
+          doi: `<https://dx.doi.org/10.1144/geochem2011-101>`__
+    """
+    df["(2Ca+5Fe+2Mn)+(2Ca+5Fe+2Mn+Mg+Si)"] = (2 * df.Ca + 5 * df.Fe + 2 * df.Mn) / (
+        2 * df.Ca + 5 * df.Fe + 2 * df.Mn + df.Mg + df.Si
+    )
+    df["K/(K+Na+0.5Ca)"] = df.K / (df.K + df.Na + 0.5 * df.Ca)
+    return df["(2Ca+5Fe+2Mn)+(2Ca+5Fe+2Mn+Mg+Si)"], df["K/(K+Na+0.5Ca)"]
