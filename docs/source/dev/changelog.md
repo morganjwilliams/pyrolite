@@ -10,9 +10,12 @@ If you're keen to check something out before its released, you can use a
 [development install](./development.md#development-installation) .
 :::
 
-- **New Contributor** / **PR Merged**: [Jarrod Burges](https://github.com/jarrod-burges)
+- **New Contributor** / **PRs Merged**: [Jarrod Burges](https://github.com/jarrod-burges)
   contributed a PR to add magnetite trace element classification and discriminant diagrams;
-  [#129](https://github.com/morganjwilliams/pyrolite/pull/129).
+  [#129](https://github.com/morganjwilliams/pyrolite/pull/129), and finished the implmentation
+  for the Alteration IOCG diagram ([#136](https://github.com/morganjwilliams/pyrolite/pull/136)
+  after [#57](https://github.com/morganjwilliams/pyrolite/pull/57)
+  started by [Nicolas Piette-Lauziere](https://github.com/NicolasPietteLauziere)).
 
 
 ## [v0.3.9]
