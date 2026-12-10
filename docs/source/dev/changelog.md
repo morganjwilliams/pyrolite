@@ -10,6 +10,10 @@ If you're keen to check something out before its released, you can use a
 [development install](./development.md#development-installation) .
 :::
 
+
+
+## [v0.3.10]
+
 - **New Contributor** / **PRs Merged**: [Jarrod Burges](https://github.com/jarrod-burges)
   contributed a PR to add magnetite trace element classification and discriminant diagrams;
   [#129](https://github.com/morganjwilliams/pyrolite/pull/129), and finished the implmentation
@@ -17,7 +21,7 @@ If you're keen to check something out before its released, you can use a
   after [#57](https://github.com/morganjwilliams/pyrolite/pull/57)
   started by [Nicolas Piette-Lauziere](https://github.com/NicolasPietteLauziere)).
 
-
+  
 ## [v0.3.9]
 
 - **Bugfix**: Colormapping options in {py:mod}`pyrolite.plot.color` should now work with {py:class}`pandas.arrays.StringArray`.
@@ -1374,4 +1378,5 @@ but were {code}`alpha` versions which were never considered stable.
 [v0.3.7]: https://github.com/morganjwilliams/pyrolite/compare/v0.3.6...v0.3.7
 [v0.3.8]: https://github.com/morganjwilliams/pyrolite/compare/v0.3.7...v0.3.8.post1
 [v0.3.9]: https://github.com/morganjwilliams/pyrolite/compare/v0.3.8.post1...v0.3.9
-[development]: https://github.com/morganjwilliams/pyrolite/compare/v0.3.9...develop
+[v0.3.10]: https://github.com/morganjwilliams/pyrolite/compare/v0.3.9...v0.3.10
+[development]: https://github.com/morganjwilliams/pyrolite/compare/v0.3.10...develop
