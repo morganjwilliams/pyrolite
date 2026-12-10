@@ -14,7 +14,7 @@ from pyrolite.util.classification import AIOCG
 
 # sphinx_gallery_thumbnail_number = 2
 ########################################################################################
-# We'll first generate some synthetic magnetite compositions (wt%) to play with:
+# We'll first generate some synthetic elemental compositions to work with:
 #
 rng = np.random.default_rng(49)
 cols = ["K", "Na", "Ca", "Fe", "Mg", "Si", "Mn"]
