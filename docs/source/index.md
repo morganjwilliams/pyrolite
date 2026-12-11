@@ -92,7 +92,7 @@ dev/release
 ```{toctree}
 :caption: Reference
 :hidden: true
-:maxdepth: 0
+:maxdepth: 2
 
 api/API
 data/index

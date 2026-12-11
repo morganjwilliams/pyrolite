@@ -2,13 +2,11 @@ import matplotlib.axes
 
 from ...util.classification import JensenPlot as _JensenPlot
 from ...util.log import Handle
-from ...util.meta import update_docstring_references
 from ...util.plot.axes import init_axes
 
 logger = Handle(__name__)
 
 
-@update_docstring_references
 def JensenPlot(
     ax: matplotlib.axes.Axes | None = None,
     add_labels: bool = False,
@@ -16,7 +14,7 @@ def JensenPlot(
     **kwargs,
 ) -> matplotlib.axes.Axes:
     """
-    Jensen Plot for classification of sub-alkaline volcanic rocks [#ref_1]_.
+    Jensen Plot for classification of sub-alkaline volcanic rocks.
 
     Parameters
     ----------
@@ -33,9 +31,9 @@ def JensenPlot(
 
     References
     ----------
-    .. [#ref_1] Jensen, L. S. (1976). A new cation plot for classifying
-                sub-alkaline volcanic rocks.
-                Ontario Division of Mines. Miscellaneous Paper No. 66.
+    * Jensen, L. S. (1976). A new cation plot for classifying
+      sub-alkaline volcanic rocks.
+      Ontario Division of Mines. Miscellaneous Paper No. 66.
 
     Notes
     -----

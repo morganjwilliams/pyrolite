@@ -7,6 +7,7 @@ Todo
 * Petrological classifiers: QAPF (aphanitic/phaneritic),
   gabbroic Pyroxene-Olivine-Plagioclase,
   ultramafic Olivine-Orthopyroxene-Clinopyroxene
+
 """
 
 import json
@@ -23,12 +24,7 @@ import pandas as pd
 from matplotlib.projections import get_projection_class
 
 from .log import Handle
-from .meta import (
-    pyrolite_datafolder,
-    sphinx_doi_link,
-    subkwargs,
-    update_docstring_references,
-)
+from .meta import pyrolite_datafolder, sphinx_doi_link, subkwargs
 from .plot.axes import init_axes
 from .plot.helpers import get_centroid, get_visual_center
 from .plot.style import patchkwargs
@@ -380,7 +376,7 @@ class PolygonClassifier:
 
 class AIOCG(PolygonClassifier):
     """
-    AIOCG Diagram classifier from Montreuil et al. (2013) [#ref_1]_.
+    AIOCG Diagram classifier from Montreuil et al. (2013).
 
     Parameters
     -----------
@@ -400,14 +396,13 @@ class AIOCG(PolygonClassifier):
 
     References
     -----------
-    .. [#ref_1] Montreuil, J. F., Corriveau, L., and Grunsky, E. C.(2013).
-          Compositional data analysis of hydrothermal alteration in IOCG systems,
-          Great Bear magmatic zone, Canada: to each alteration type its own geochemical signature.
-          Geochemistry: Exploration, Environment, Analysis, 13 (4):229-247.
-          doi:{Montreuil2013}
+    * Montreuil, J. F., Corriveau, L., and Grunsky, E. C.(2013).
+      Compositional data analysis of hydrothermal alteration in IOCG systems,
+      Great Bear magmatic zone, Canada: to each alteration type its own geochemical signature.
+      Geochemistry: Exploration, Environment, Analysis, 13 (4):229-247.
+      doi:{Montreuil2013}
     """
 
-    @update_docstring_references
     def __init__(self, **kwargs):
         src = pyrolite_datafolder(subfolder="models") / "AIOCG" / "config.json"
         with open(src, "r") as f:
@@ -572,11 +567,10 @@ class AIOCG(PolygonClassifier):
         return ax
 
 
-@update_docstring_references
 class TAS(PolygonClassifier):
     """
-    Total-alkali Silica Diagram classifier from Middlemost (1994) [#ref_1]_,
-    a closed-polygon variant after Le Bas et al. (1992) [#ref_2]_.
+    Total-alkali Silica Diagram classifier from Middlemost (1994),
+    a closed-polygon variant after Le Bas et al. (1992).
 
     Parameters
     -----------
@@ -598,20 +592,20 @@ class TAS(PolygonClassifier):
 
     References
     -----------
-    .. [#ref_1] Middlemost, E. A. K. (1994).
-                Naming materials in the magma/igneous rock system.
-                Earth-Science Reviews, 37(3), 215-224.
-                doi: {Middlemost1994}
-    .. [#ref_2] Le Bas, M.J., Le Maitre, R.W., Woolley, A.R. (1992).
-                The construction of the Total Alkali-Silica chemical
-                classification of volcanic rocks.
-                Mineralogy and Petrology 46, 1-22.
-                doi: {LeBas1992}
-    .. [#ref_3] Le Maitre, R.W. (2002). Igneous Rocks: A Classification and Glossary
-                of Terms : Recommendations of International Union of Geological
-                Sciences Subcommission on the Systematics of Igneous Rocks.
-                Cambridge University Press, 236pp.
-                doi: {LeMaitre2002}
+    * Middlemost, E. A. K. (1994).
+      Naming materials in the magma/igneous rock system.
+      Earth-Science Reviews, 37(3), 215-224.
+      doi: {Middlemost1994}
+    * Le Bas, M.J., Le Maitre, R.W., Woolley, A.R. (1992).
+      The construction of the Total Alkali-Silica chemical
+      classification of volcanic rocks.
+      Mineralogy and Petrology 46, 1-22.
+      doi: {LeBas1992}
+    * Le Maitre, R.W. (2002). Igneous Rocks: A Classification and Glossary
+      of Terms : Recommendations of International Union of Geological
+      Sciences Subcommission on the Systematics of Igneous Rocks.
+      Cambridge University Press, 236pp.
+      doi: {LeMaitre2002}
     """
 
     def __init__(self, which_model: str | None = None, **kwargs):
@@ -745,11 +739,9 @@ class TAS(PolygonClassifier):
         return ax
 
 
-@update_docstring_references
 class USDASoilTexture(PolygonClassifier):
     """
-    United States Department of Agriculture Soil Texture classification model
-    [#ref_1]_ [#ref_2]_.
+    United States Department of Agriculture Soil Texture classification model.
 
     Parameters
     -----------
@@ -763,12 +755,12 @@ class USDASoilTexture(PolygonClassifier):
 
     References
     -----------
-    .. [#ref_1] Soil Science Division Staff (2017). Soil Survey Manual.
-                C. Ditzler, K. Scheffe, and H.C. Monger (eds.).
-                USDA Handbook 18. Government Printing Office, Washington, D.C.
-    .. [#ref_2] Thien, Steve J. (1979). A Flow Diagram for Teaching
-                Texture-by-Feel Analysis. Journal of Agronomic Education 8:54-55.
-                doi: {Thien1979}
+    * Soil Science Division Staff (2017). Soil Survey Manual.
+      C. Ditzler, K. Scheffe, and H.C. Monger (eds.).
+      USDA Handbook 18. Government Printing Office, Washington, D.C.
+    * Thien, Steve J. (1979). A Flow Diagram for Teaching
+      Texture-by-Feel Analysis. Journal of Agronomic Education 8:54-55.
+      doi: {Thien1979}
     """
 
     def __init__(self, **kwargs):
@@ -783,11 +775,9 @@ class USDASoilTexture(PolygonClassifier):
         super().__init__(**poly_config)
 
 
-@update_docstring_references
 class QAP(PolygonClassifier):
     """
-    IUGS QAP ternary classification
-    [#ref_1]_ [#ref_2]_.
+    IUGS QAP ternary classification.
 
     Parameters
     -----------
@@ -801,15 +791,15 @@ class QAP(PolygonClassifier):
 
     References
     -----------
-    .. [#ref_1] Streckeisen, A. (1974). Classification and nomenclature of plutonic
-                rocks: recommendations of the IUGS subcommission on the systematics
-                of Igneous Rocks. Geol Rundsch 63, 773-786.
-                doi: {Streckeisen1974}
-    .. [#ref_2] Le Maitre,R.W. (2002). Igneous Rocks: A Classification and Glossary
-                of Terms : Recommendations of International Union of Geological
-                Sciences Subcommission on the Systematics of Igneous Rocks.
-                Cambridge University Press, 236pp
-                doi: {LeMaitre2002}
+    * Streckeisen, A. (1974). Classification and nomenclature of plutonic
+      rocks: recommendations of the IUGS subcommission on the systematics
+      of Igneous Rocks. Geol Rundsch 63, 773-786.
+      doi: {Streckeisen1974}
+    * Le Maitre,R.W. (2002). Igneous Rocks: A Classification and Glossary
+      of Terms : Recommendations of International Union of Geological
+      Sciences Subcommission on the Systematics of Igneous Rocks.
+      Cambridge University Press, 236pp
+      doi: {LeMaitre2002}
     """
 
     def __init__(self, **kwargs):
@@ -822,7 +812,6 @@ class QAP(PolygonClassifier):
         super().__init__(**poly_config)
 
 
-@update_docstring_references
 class FeldsparTernary(PolygonClassifier):
     """
     Simplified feldspar diagram classifier, based on a version printed in the
@@ -845,9 +834,9 @@ class FeldsparTernary(PolygonClassifier):
 
     References
     -----------
-    .. [#ref_1] Deer, W. A., Howie, R. A., & Zussman, J. (2013).
-        An introduction to the rock-forming minerals (3rd ed.).
-        Mineralogical Society of Great Britain and Ireland.
+    * Deer, W. A., Howie, R. A., & Zussman, J. (2013).
+      An introduction to the rock-forming minerals (3rd ed.).
+      Mineralogical Society of Great Britain and Ireland.
     """
 
     def __init__(self, **kwargs):
@@ -884,10 +873,9 @@ class PeralkalinityClassifier:
         return out
 
 
-@update_docstring_references
 class JensenPlot(PolygonClassifier):
     """
-    Jensen Plot for classification of subalkaline volcanic rocks  [#ref_1]_.
+    Jensen Plot for classification of subalkaline volcanic rocks.
 
     Parameters
     -----------
@@ -901,9 +889,9 @@ class JensenPlot(PolygonClassifier):
 
     References
     -----------
-    .. [#ref_1] Jensen, L. S. (1976). A new cation plot for classifying
-                sub-alkaline volcanic rocks.
-                Ontario Division of Mines. Miscellaneous Paper No. 66.
+    * Jensen, L. S. (1976). A new cation plot for classifying
+      sub-alkaline volcanic rocks.
+      Ontario Division of Mines. Miscellaneous Paper No. 66.
 
     Notes
     -----
@@ -982,11 +970,9 @@ class SpinelFeBivariate(PolygonClassifier):
         super().__init__(**poly_config)
 
 
-@update_docstring_references
 class Pettijohn(PolygonClassifier):
     """
-    Pettijohn (1973) sandstones classification
-    [#ref_1]_.
+    Pettijohn (1973) sandstones classification.
 
     Parameters
     -----------
@@ -1000,9 +986,9 @@ class Pettijohn(PolygonClassifier):
 
     References
     -----------
-    .. [#ref_1] Pettijohn, F. J., Potter, P. E. and Siever, R. (1973).
-                Sand  and Sandstone. New York, Springer-Verlag. 618p.
-                doi: {Pettijohn1973}
+    * Pettijohn, F. J., Potter, P. E. and Siever, R. (1973).
+      Sand  and Sandstone. New York, Springer-Verlag. 618p.
+      doi: {Pettijohn1973}
     """
 
     def __init__(self, **kwargs):
@@ -1019,11 +1005,9 @@ class Pettijohn(PolygonClassifier):
         super().__init__(**poly_config)
 
 
-@update_docstring_references
 class Herron(PolygonClassifier):
     """
-    Herron (1988) sandstones classification
-    [#ref_1]_.
+    Herron (1988) sandstones classification.
 
     Parameters
     -----------
@@ -1037,11 +1021,11 @@ class Herron(PolygonClassifier):
 
     References
     -----------
-    .. [#ref_1] Herron, M.M. (1988).
-                Geochemical classification of terrigenous sands and shales
-                from core or log data.
-                Journal of Sedimentary Research, 58(5), pp.820-829.
-                doi: {Herron1988}
+    * Herron, M.M. (1988).
+      Geochemical classification of terrigenous sands and shales
+      from core or log data.
+      Journal of Sedimentary Research, 58(5), pp.820-829.
+      doi: {Herron1988}
     """
 
     def __init__(self, **kwargs):
@@ -1058,11 +1042,10 @@ class Herron(PolygonClassifier):
         super().__init__(**poly_config)
 
 
-@update_docstring_references
 class Magnetite(PolygonClassifier):
     """
     Magnetite trace element discrimination diagrams for mineral deposit types
-    from Dupuis and Beaudoin (2011) [#ref_1]_. Fields are defined on log-log axes
+    from Dupuis and Beaudoin (2011). Fields are defined on log-log axes
     for concentrations in wt%.
 
     Parameters
@@ -1084,18 +1067,18 @@ class Magnetite(PolygonClassifier):
 
     References
     -----------
-    .. [#ref_1] Dupuis, C., Beaudoin, G. (2011).
-                Discriminant diagrams for iron oxide trace element fingerprinting
-                of mineral deposit types. Mineralium Deposita 46, 319-335.
-                doi: {DupuisBeaudoin2011}
-    .. [#ref_2] Nadoll, P. (2011).
-                Geochemistry of magnetite from hydrothermal ore deposits and host rocks –
-                Case studies from the Proterozoic Belt Supergroup, Cu-Mo-porphyry + skarn
-                and Climax-Mo deposits in the western United States.
-                hdl: {Nadoll2011}
-    .. [#ref_3] Nadoll, P., Angerer, T., Mauk, J. L., French, D., & Walshe, J. (2014).
-                The chemistry of hydrothermal magnetite: A review. Ore Geology Reviews, 61, 1–32.
-                doi: {Nadoll2014}
+    * Dupuis, C., Beaudoin, G. (2011).
+      Discriminant diagrams for iron oxide trace element fingerprinting
+      of mineral deposit types. Mineralium Deposita 46, 319-335.
+      doi: {DupuisBeaudoin2011}
+    * Nadoll, P. (2011).
+      Geochemistry of magnetite from hydrothermal ore deposits and host rocks –
+      Case studies from the Proterozoic Belt Supergroup, Cu-Mo-porphyry + skarn
+      and Climax-Mo deposits in the western United States.
+      hdl: {Nadoll2011}
+    * Nadoll, P., Angerer, T., Mauk, J. L., French, D., & Walshe, J. (2014).
+      The chemistry of hydrothermal magnetite: A review. Ore Geology Reviews, 61, 1–32.
+      doi: {Nadoll2014}
     """
 
     models = ("TiV_CaAlMn", "TiV_NiCrMn")

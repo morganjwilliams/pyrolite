@@ -7,7 +7,6 @@ import numpy as np
 import pandas as pd
 
 from ..log import Handle
-from ..meta import update_docstring_references
 from ..missing import md_pattern
 from .eval import get_function_components, lambda_poly
 from .helpers import _collect_lambda_outputs
@@ -47,7 +46,6 @@ def get_polynomial_matrix(
     return A
 
 
-@update_docstring_references
 def lambdas_ONeill2016(
     df: pd.DataFrame,
     radii: np.ndarray,
@@ -58,7 +56,7 @@ def lambdas_ONeill2016(
     **kwargs,
 ):
     r"""
-    Implementation of the original algorithm. [#ref_1]_
+    Implementation of the original algorithm.
 
     Parameters
     -----------
@@ -87,9 +85,9 @@ def lambdas_ONeill2016(
 
     References
     -----------
-    .. [#ref_1] O’Neill HSC (2016) The Smoothness and Shapes of Chondrite-normalized
-           Rare Earth Element Patterns in Basalts. J Petrology 57:1463-1508.
-           doi: `10.1093/petrology/egw047 <https://dx.doi.org/10.1093/petrology/egw047>`__
+    * O'Neill HSC (2016) The Smoothness and Shapes of Chondrite-normalized
+      Rare Earth Element Patterns in Basalts. J Petrology 57:1463-1508.
+      doi: `10.1093/petrology/egw047 <https://dx.doi.org/10.1093/petrology/egw047>`__
 
     """
     assert params is not None

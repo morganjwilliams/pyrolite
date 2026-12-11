@@ -2,13 +2,12 @@ import matplotlib.axes
 
 from ...util.classification import QAP as QAPclassifer
 from ...util.log import Handle
-from ...util.meta import sphinx_doi_link, update_docstring_references
+from ...util.meta import sphinx_doi_link
 from ...util.plot.axes import init_axes
 
 logger = Handle(__name__)
 
 
-@update_docstring_references
 def QAP(
     ax: matplotlib.axes.Axes | None = None,
     add_labels: bool = False,
@@ -17,7 +16,7 @@ def QAP(
     **kwargs,
 ) -> matplotlib.axes.Axes:
     """
-    IUGS QAP ternary classification diagram [#ref_1]_ [#ref_2]_.
+    IUGS QAP ternary classification diagram.
 
     Parameters
     -----------
@@ -32,14 +31,14 @@ def QAP(
 
     References
     -----------
-    .. [#ref_1] Streckeisen, A. Classification and nomenclature of plutonic rocks
-                recommendations of the IUGS subcommission on the systematics of
-                Igneous Rocks. Geol Rundsch 63, 773-786 (1974).
-                doi: {Streckeisen1974}
-    .. [#ref_2] Le Maitre,R.W. 2002. Igneous Rocks: A Classification and Glossary
-                of Terms : Recommendations of International Union of Geological
-                Sciences Subcommission on the Systematics of Igneous Rocks.
-                Cambridge University Press, 236pp
+    * Streckeisen, A. Classification and nomenclature of plutonic rocks
+      recommendations of the IUGS subcommission on the systematics of
+      Igneous Rocks. Geol Rundsch 63, 773-786 (1974).
+      doi: {Streckeisen1974}
+    * Le Maitre,R.W. 2002. Igneous Rocks: A Classification and Glossary
+      of Terms : Recommendations of International Union of Geological
+      Sciences Subcommission on the Systematics of Igneous Rocks.
+      Cambridge University Press, 236pp
     """
     ax = init_axes(ax=ax, projection="ternary", **kwargs)
 

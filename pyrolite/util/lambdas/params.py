@@ -9,12 +9,11 @@ from sympy import symbols, var
 
 from ...geochem.ind import REE, get_ionic_radii
 from ..log import Handle
-from ..meta import update_docstring_references
+
 
 logger = Handle(__name__)
 
 
-@update_docstring_references
 def orthogonal_polynomial_constants(
     xs: np.ndarray, degree: int = 3, rounding: int | None = None, tol: float = 10**-14
 ) -> list[tuple[float, ...]]:
@@ -23,7 +22,7 @@ def orthogonal_polynomial_constants(
     :math:`(\beta_0), (\gamma_0, \gamma_1), (\delta_0, \delta_1, \delta_2)` etc.
     for constructing orthogonal polynomial functions `f(x)` over a fixed set of values
     of independent variable `x`.
-    Used for obtaining lambda values for dimensional reduction of REE data [#ref_1]_.
+    Used for obtaining lambda values for dimensional reduction of REE data.
 
     Parameters
     ----------
@@ -35,7 +34,7 @@ def orthogonal_polynomial_constants(
     rounding : int
         Precision for the orthogonal polynomial coefficents.
     tol : float
-            Convergence tolerance for solver.
+        Convergence tolerance for solver.
 
     Returns
     -------
@@ -51,9 +50,9 @@ def orthogonal_polynomial_constants(
     .. math::
 
         f(x) &= a_0 \\
-        &+ a_1 * (x - \beta) \\
-        &+ a_2 * (x - \gamma_0) * (x - \gamma_1) \\
-        &+ a_3 * (x - \delta_0) * (x - \delta_1) * (x - \delta_2) \\
+             &+ a_1 * (x - \beta) \\
+             &+ a_2 * (x - \gamma_0) * (x - \gamma_1) \\
+             &+ a_3 * (x - \delta_0) * (x - \delta_1) * (x - \delta_2) \\
 
     See Also
     --------
@@ -62,9 +61,10 @@ def orthogonal_polynomial_constants(
 
     References
     ----------
-    .. [#ref_1] O'Neill HSC (2016) The Smoothness and Shapes of Chondrite-normalized
-           Rare Earth Element Patterns in Basalts. J Petrology 57:1463-1508.
-           doi: `10.1093/petrology/egw047 <https://dx.doi.org/10.1093/petrology/egw047>`__
+    * O'Neill HSC (2016) The Smoothness and Shapes of Chondrite-normalized
+      Rare Earth Element Patterns in Basalts. J Petrology 57:1463-1508.
+      doi: `10.1093/petrology/egw047 <https://dx.doi.org/10.1093/petrology/egw047>`__
+    
     """
     xs = np.array(xs)
     x = var("x")

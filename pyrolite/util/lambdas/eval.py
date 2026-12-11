@@ -92,9 +92,9 @@ def get_lambda_poly_function(
     params: list[tuple]
         Parameters for the orthogonal polynomial decomposition.
     radii: numpy.ndarray
-        Radii values used to construct the lambda values. [#note_1]_
+        Radii values used to construct the lambda values. [1]_
     degree: int
-        Degree of the orthogonal polynomial decomposition. [#note_1]_
+        Degree of the orthogonal polynomial decomposition. [1]_
 
     See Also
     ---------
@@ -104,7 +104,7 @@ def get_lambda_poly_function(
 
     Notes
     -----
-    .. [#note_1] Only needed if parameters are not supplied
+    .. [1] Only needed if parameters are not supplied
     """
     if params is None and radii is not None:
         params = orthogonal_polynomial_constants(radii, degree=degree)

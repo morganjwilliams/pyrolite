@@ -1,4 +1,5 @@
-from typing import Callable
+from collections.abc import Callable
+
 import numpy as np
 from scipy import stats
 
@@ -32,8 +33,8 @@ def _little_sweep(
 
     References
     ----------
-        Little R. J. A. and Rubin D. B. (2014).
-        Statistical analysis with missing data. 2nd ed., Wiley, Hoboken, N.J.
+    * Little R. J. A. and Rubin D. B. (2014).
+      Statistical analysis with missing data. 2nd ed., Wiley, Hoboken, N.J.
 
     Notes
     ------
@@ -105,7 +106,7 @@ def _reg_sweep(
     regression coefficients :math:`\beta_{0} \cdots \beta_(d)` and residial covariance
     for the regression of missing variables against observed variables for a given
     missing data pattern. Translated from matlab to python from Palarea-Albaladejo
-    and Martín-Fernández (2008) [#ref_1]_. Note that this algorithm requires at least
+    and Martín-Fernández (2008). Note that this algorithm requires at least
     two columns free of missing values.
 
     Parameters
@@ -130,10 +131,10 @@ def _reg_sweep(
 
     References
     ----------
-    .. [#ref_1] Palarea-Albaladejo J. and Martín-Fernández J. A. (2008)
-            A modified EM ALR-algorithm for replacing rounded zeros in compositional data sets.
-            Computers & Geosciences 34, 902-917.
-            doi: `10.1016/j.cageo.2007.09.015 <https://dx.doi.org/10.1016/j.cageo.2007.09.015>`__
+    * Palarea-Albaladejo J. and Martín-Fernández J. A. (2008)
+      A modified EM ALR-algorithm for replacing rounded zeros in compositional data sets.
+      Computers & Geosciences 34, 902-917.
+      doi: `10.1016/j.cageo.2007.09.015 <https://dx.doi.org/10.1016/j.cageo.2007.09.015>`__
 
     """
     assert np.isfinite(M).all()
@@ -172,7 +173,7 @@ def EMCOMP(
 ) -> tuple[np.ndarray[tuple[int, int], np.dtype[np.floating]], float, int]:
     r"""
     EMCOMP replaces rounded zeros in a compositional data set based on a set of
-    thresholds. After Palarea-Albaladejo and Martín-Fernández (2008) [#ref_1]_.
+    thresholds. After Palarea-Albaladejo and Martín-Fernández (2008).
 
 
     Parameters
@@ -202,11 +203,9 @@ def EMCOMP(
 
     Notes
     -----
-
     * At least one component without missing values is needed for the divisor.
       Rounded zeros/missing values are replaced by values below their respective
       detection limits.
-
     * This routine is not completely numerically stable as written.
 
     Todo
@@ -217,10 +216,11 @@ def EMCOMP(
 
     References
     ----------
-    .. [#ref_1] Palarea-Albaladejo J. and Martín-Fernández J. A. (2008)
-            A modified EM ALR-algorithm for replacing rounded zeros in compositional data sets.
-            Computers & Geosciences 34, 902-917.
-            doi: `10.1016/j.cageo.2007.09.015 <https://dx.doi.org/10.1016/j.cageo.2007.09.015>`__
+    * Palarea-Albaladejo J. and Martín-Fernández J. A. (2008)
+      A modified EM ALR-algorithm for replacing rounded zeros in compositional data sets.
+      Computers & Geosciences 34, 902-917.
+      doi: `10.1016/j.cageo.2007.09.015 <https://dx.doi.org/10.1016/j.cageo.2007.09.015>`__
+
     """
     X = X.copy()
     n_obs, D = X.shape

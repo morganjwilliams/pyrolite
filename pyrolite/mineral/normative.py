@@ -257,9 +257,9 @@ def MiddlemostOxRatio(df: pd.DataFrame) -> pd.Series:
 
     References
     ----------
-    Middlemost, Eric A. K. (1989). Iron Oxidation Ratios, Norms and the
-    Classification of Volcanic Rocks. Chemical Geology 77, 1: 19-26.
-    https://doi.org/10.1016/0009-2541(89)90011-9.
+    * Middlemost, Eric A. K. (1989). Iron Oxidation Ratios, Norms and the
+      Classification of Volcanic Rocks. Chemical Geology 77, 1: 19-26.
+      https://doi.org/10.1016/0009-2541(89)90011-9.
     """
     to_sum = [
         "SiO2",
@@ -336,10 +336,10 @@ def LeMaitreOxRatio(df: pd.DataFrame, mode: str | None = None) -> pd.Series:
 
     References
     ----------
-    Le Maitre, R. W (1976). Some Problems of the Projection of Chemical Data
-    into Mineralogical Classifications.
-    Contributions to Mineralogy and Petrology 56, no. 2 (1 January 1976): 181-89.
-    https://doi.org/10.1007/BF00399603.
+    * Le Maitre, R. W (1976). Some Problems of the Projection of Chemical Data
+      into Mineralogical Classifications.
+      Contributions to Mineralogy and Petrology 56, no. 2 (1 January 1976): 181-89.
+      https://doi.org/10.1007/BF00399603.
     """
     if mode is None:  # defualt to volcanic
         mode = "volcanic"
@@ -418,14 +418,13 @@ def LeMaitre_Fe_correction(df: pd.DataFrame, mode: str = "volcanic") -> pd.DataF
 
     References
     ----------
-    Le Maitre, R. W (1976). Some Problems of the Projection of Chemical Data
-    into Mineralogical Classifications.
-    Contributions to Mineralogy and Petrology 56, no. 2 (1 January 1976): 181-89.
-    https://doi.org/10.1007/BF00399603.
-
-    Middlemost, Eric A. K. (1989). Iron Oxidation Ratios, Norms and the
-    Classification of Volcanic Rocks. Chemical Geology 77, 1: 19-26.
-    https://doi.org/10.1016/0009-2541(89)90011-9.
+    * Le Maitre, R. W (1976). Some Problems of the Projection of Chemical Data
+      into Mineralogical Classifications.
+      Contributions to Mineralogy and Petrology 56, no. 2 (1 January 1976): 181-89.
+      https://doi.org/10.1007/BF00399603.
+    * Middlemost, Eric A. K. (1989). Iron Oxidation Ratios, Norms and the
+      Classification of Volcanic Rocks. Chemical Geology 77, 1: 19-26.
+      https://doi.org/10.1016/0009-2541(89)90011-9.
     """
     mass_ratios = LeMaitreOxRatio(df, mode=mode)  # mass ratios
     # convert mass ratios to mole (Fe) ratios - moles per unit mass for each
@@ -550,10 +549,10 @@ def CIPW_norm(
 
     References
     ----------
-    Verma, Surendra P., Ignacio S. Torres-Alvarado, and Fernando Velasco-Tapia (2003).
-    A Revised CIPW Norm. Swiss Bulletin of Mineralogy and Petrology 83, 2: 197-216.
-    Verma, S. P., & Rivera-Gomez, M. A. (2013). Computer Programs for the
-    Classification and Nomenclature of Igneous Rocks. Episodes, 36(2), 115-124.
+    * Verma, Surendra P., Ignacio S. Torres-Alvarado, and Fernando Velasco-Tapia (2003).
+      A Revised CIPW Norm. Swiss Bulletin of Mineralogy and Petrology 83, 2: 197-216.
+    * Verma, S. P., & Rivera-Gomez, M. A. (2013). Computer Programs for the
+      Classification and Nomenclature of Igneous Rocks. Episodes, 36(2), 115-124.
 
     Todo
     ----

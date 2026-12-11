@@ -4,13 +4,12 @@ import numpy as np
 
 from ...geochem.norm import get_reference_composition
 from ...util.log import Handle
-from ...util.meta import sphinx_doi_link, subkwargs, update_docstring_references
+from ...util.meta import sphinx_doi_link, subkwargs
 from .components import GeometryCollection, Linear2D, LogLinear2D, Point
 
 logger = Handle(__name__)
 
 
-@update_docstring_references
 def pearceThNbYb(
     ax: matplotlib.axes.Axes | None = None,
     relim: bool = True,
@@ -18,7 +17,7 @@ def pearceThNbYb(
     **kwargs,
 ) -> matplotlib.axes.Axes:
     """
-    Adds the Th-Nb-Yb delimiter lines from Pearce (2008) [#ref_1]_ to an axes.
+    Adds the Th-Nb-Yb delimiter lines from Pearce (2008) to an axes.
 
     Parameters
     ----------
@@ -31,10 +30,10 @@ def pearceThNbYb(
 
     References
     -----------
-    .. [#ref_1] Pearce J. A. (2008) Geochemical fingerprinting of oceanic basalts
-                with applications to ophiolite classification and the search for
-                Archean oceanic crust. Lithos 100, 14-48.
-                doi: {pearce2008}
+    * Pearce J. A. (2008) Geochemical fingerprinting of oceanic basalts
+      with applications to ophiolite classification and the search for
+      Archean oceanic crust. Lithos 100, 14-48.
+      doi: {pearce2008}
 
     Returns
     -------
@@ -74,7 +73,6 @@ def pearceThNbYb(
     return ax
 
 
-@update_docstring_references
 def pearceTiNbYb(
     ax: matplotlib.axes.Axes | None = None,
     relim: bool = True,
@@ -83,7 +81,7 @@ def pearceTiNbYb(
     **kwargs,
 ) -> matplotlib.axes.Axes:
     """
-    Adds the Ti-Nb-Yb delimiter lines from Pearce (2008) [#ref_1]_ to an axes.
+    Adds the Ti-Nb-Yb delimiter lines from Pearce (2008) to an axes.
 
     Parameters
     ----------
@@ -96,10 +94,10 @@ def pearceTiNbYb(
 
     References
     -----------
-    .. [#ref_1] Pearce J. A. (2008) Geochemical fingerprinting of oceanic basalts
-        with applications to ophiolite classification and the search for
-        Archean oceanic crust. Lithos 100, 14-48.
-        doi: {pearce2008}
+    * Pearce J. A. (2008) Geochemical fingerprinting of oceanic basalts
+      with applications to ophiolite classification and the search for
+      Archean oceanic crust. Lithos 100, 14-48.
+      doi: {pearce2008}
 
     Returns
     -------

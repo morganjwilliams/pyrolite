@@ -32,7 +32,7 @@ class MineralTemplate:
         components
             Argument list consisting of each of the structural components. Can consist
             of any mixture of Sites or argument tuples which can be passed to
-            Site __init__.
+            Site initialization.
         """
         self.components = list(components)
         self.structure = OrderedDict()
@@ -162,7 +162,7 @@ class Mineral:
         composition = parse_composition(composition)
         if composition is not None:
             logger.debug(
-                f"Setting Composition: {({k: np.round(v, 4) for k, v in composition.to_dict().items()})}"
+                f"Setting Composition: { ({k: np.round(v, 4) for k, v in composition.to_dict().items()}) }"
             )
         else:
             logger.debug("Clearing Composition")
@@ -287,9 +287,7 @@ class Mineral:
         self.endmember_decomposition = abundances.to_dict()
         return self.endmember_decomposition
 
-    def calculate_occupancy(
-        self, composition=None, error=10e-6, balances=None
-    ):
+    def calculate_occupancy(self, composition=None, error=10e-6, balances=None):
         """
         Calculate the estimated site occupancy for a given composition.
         Ions will be assigned to sites according to affinities. Sites with equal

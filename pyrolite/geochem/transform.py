@@ -14,7 +14,6 @@ from periodictable.formulas import Formula
 from ..comp.codata import close, renormalise
 from ..util import lambdas
 from ..util.log import Handle
-from ..util.meta import update_docstring_references
 from ..util.text import remove_suffix, titlecase
 from ..util.types import iscollection
 from .ind import _common_elements, _common_oxides, get_cations, simple_oxides
@@ -590,7 +589,7 @@ def lambda_lnREE(
 ) -> pd.DataFrame | pd.Series:
     r"""
     Calculates orthogonal polynomial coefficients (lambdas) for a given set of REE data,
-    normalised to a specific composition [#localref_1]_. Lambda coefficeints are given
+    normalised to a specific composition. Lambda coefficeints are given
     for the polynomial regression of ln(REE/NORM) vs radii.
 
     Parameters
@@ -624,14 +623,14 @@ def lambda_lnREE(
 
     Todo
     -----
-        * Operate only on valid rows.
-        * Add residuals, Eu, Ce anomalies as options.
+    * Operate only on valid rows.
+    * Add residuals, Eu, Ce anomalies as options.
 
     References
     -----------
-    .. [#localref_1] O'Neill HSC (2016) The Smoothness and Shapes of Chondrite-normalized
-           Rare Earth Element Patterns in Basalts. J Petrology 57:1463-1508.
-           doi: `10.1093/petrology/egw047 <https://dx.doi.org/10.1093/petrology/egw047>`__
+    * O'Neill HSC (2016) The Smoothness and Shapes of Chondrite-normalized
+      Rare Earth Element Patterns in Basalts. J Petrology 57:1463-1508.
+      doi: `10.1093/petrology/egw047 <https://dx.doi.org/10.1093/petrology/egw047>`__
 
 
     See Also
@@ -706,9 +705,6 @@ def lambda_lnREE(
     lambdadf.loc[row_filter, ls.columns] = ls
     assert lambdadf.index.size == df.index.size
     return lambdadf
-
-
-lambda_lnREE = update_docstring_references(lambda_lnREE, ref="localref")
 
 
 def convert_chemistry(
