@@ -7,8 +7,10 @@ Todo
 """
 
 from ...util.log import Handle
+from .AIOCG import AIOCG
 from .feldspar import FeldsparTernary
 from .jensen import JensenPlot
+from .magnetite import Magnetite
 from .pearce import pearceThNbYb, pearceTiNbYb
 from .QAP import QAP
 from .sandstones import Herron, Pettijohn
@@ -19,11 +21,13 @@ from .USDA_soil_texture import USDASoilTexture
 logger = Handle(__name__)
 
 __all__ = [
+    "AIOCG",
     "QAP",
     "TAS",
     "FeldsparTernary",
     "Herron",
     "JensenPlot",
+    "Magnetite",
     "Pettijohn",
     "SpinelFeBivariate",
     "SpinelTrivalentTernary",

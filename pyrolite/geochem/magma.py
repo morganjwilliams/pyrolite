@@ -8,7 +8,6 @@ import pandas as pd
 import periodictable as pt
 
 from ..util.log import Handle
-from ..util.meta import update_docstring_references
 from ..util.units import scale
 from .ind import _common_elements, _common_oxides
 from .transform import to_molecular
@@ -16,11 +15,10 @@ from .transform import to_molecular
 logger = Handle(__name__)
 
 
-@update_docstring_references
 def FeAt8MgO(FeOT: float | np.ndarray, MgO: float | np.ndarray) -> float | np.ndarray:
     """
     To account for differences in the slopes and curvature of liquid lines of descent
-    as a function of parental magma composition [#ref_1]_ [#ref_2]_ (after [#ref_3]_).
+    as a function of parental magma composition..
 
     Parameters
     -------------
@@ -31,24 +29,23 @@ def FeAt8MgO(FeOT: float | np.ndarray, MgO: float | np.ndarray) -> float | np.nd
 
     References
     -----------
-    .. [#ref_1] Castillo PR, Klein E, Bender J, et al (2000).
-        Petrology and Sr, Nd, and Pb isotope geochemistry of
-        mid-ocean ridge basalt glasses from the 11°45’N to 15°00’N
-        segment of the East Pacific Rise.
-        Geochemistry, Geophysics, Geosystems 1:1.
-        doi: `10.1029/1999GC000024 <https://dx.doi.org/10.1029/1999GC000024>`__
+    * Castillo PR, Klein E, Bender J, et al (2000).
+      Petrology and Sr, Nd, and Pb isotope geochemistry of
+      mid-ocean ridge basalt glasses from the 11°45’N to 15°00’N
+      segment of the East Pacific Rise.
+      Geochemistry, Geophysics, Geosystems 1:1.
+      doi: `10.1029/1999GC000024 <https://dx.doi.org/10.1029/1999GC000024>`__
+    * Klein EM, Langmuir CH (1987).
+      Global correlations of ocean ridge basalt chemistry with
+      axial depth and crustal thickness.
+      Journal of Geophysical Research: Solid Earth 92:8089-8115.
+      doi: `10.1029/JB092iB08p08089 <https://dx.doi.org/10.1029/JB092iB08p08089>`__
+    * Langmuir CH, Bender JF (1984).
+      The geochemistry of oceanic basalts in the vicinity
+      of transform faults: Observations and implications.
+      Earth and Planetary Science Letters 69:107-127.
+      doi: `10.1016/0012-821X(84)90077-3 <https://dx.doi.org/10.1016/0012-821X(84)90077-3>`__
 
-    .. [#ref_2] Klein EM, Langmuir CH (1987).
-        Global correlations of ocean ridge basalt chemistry with
-        axial depth and crustal thickness.
-        Journal of Geophysical Research: Solid Earth 92:8089-8115.
-        doi: `10.1029/JB092iB08p08089 <https://dx.doi.org/10.1029/JB092iB08p08089>`__
-
-    .. [#ref_3] Langmuir CH, Bender JF (1984).
-        The geochemistry of oceanic basalts in the vicinity
-        of transform faults: Observations and implications.
-        Earth and Planetary Science Letters 69:107-127.
-        doi: `10.1016/0012-821X(84)90077-3 <https://dx.doi.org/10.1016/0012-821X(84)90077-3>`__
     """
     Fe8 = 1.825 - 1.529 * (FeOT - 0.03261 * MgO**2 + 0.2619) / (
         MgO - 0.04467 * MgO**2 - 6.67
@@ -56,11 +53,10 @@ def FeAt8MgO(FeOT: float | np.ndarray, MgO: float | np.ndarray) -> float | np.nd
     return Fe8
 
 
-@update_docstring_references
 def NaAt8MgO(Na2O: float | np.ndarray, MgO: float | np.ndarray) -> float | np.ndarray:
     """
     To account for differences in the slopes and curvature of liquid lines of descent
-    as a function of parental magma composition [#ref_1]_ [#ref_2]_ (after [#ref_3]_).
+    as a function of parental magma composition.
 
     Parameters
     -------------
@@ -71,24 +67,23 @@ def NaAt8MgO(Na2O: float | np.ndarray, MgO: float | np.ndarray) -> float | np.nd
 
     References
     -----------
-    .. [#ref_1] Castillo PR, Klein E, Bender J, et al (2000).
-        Petrology and Sr, Nd, and Pb isotope geochemistry of
-        mid-ocean ridge basalt glasses from the 11°45’N to 15°00’N
-        segment of the East Pacific Rise.
-        Geochemistry, Geophysics, Geosystems 1:1.
-        doi: `10.1029/1999GC000024 <https://dx.doi.org/10.1029/1999GC000024>`__
+    * Castillo PR, Klein E, Bender J, et al (2000).
+      Petrology and Sr, Nd, and Pb isotope geochemistry of
+      mid-ocean ridge basalt glasses from the 11°45’N to 15°00’N
+      segment of the East Pacific Rise.
+      Geochemistry, Geophysics, Geosystems 1:1.
+      doi: `10.1029/1999GC000024 <https://dx.doi.org/10.1029/1999GC000024>`__
+    * Klein EM, Langmuir CH (1987).
+      Global correlations of ocean ridge basalt chemistry with
+      axial depth and crustal thickness.
+      Journal of Geophysical Research: Solid Earth 92:8089-8115.
+      doi: `10.1029/JB092iB08p08089 <https://dx.doi.org/10.1029/JB092iB08p08089>`__
+    * Langmuir CH, Bender JF (1984).
+      The geochemistry of oceanic basalts in the vicinity
+      of transform faults: Observations and implications.
+      Earth and Planetary Science Letters 69:107-127.
+      doi: `10.1016/0012-821X(84)90077-3 <https://dx.doi.org/10.1016/0012-821X(84)90077-3>`__
 
-    .. [#ref_2] Klein EM, Langmuir CH (1987).
-        Global correlations of ocean ridge basalt chemistry with
-        axial depth and crustal thickness.
-        Journal of Geophysical Research: Solid Earth 92:8089-8115.
-        doi: `10.1029/JB092iB08p08089 <https://dx.doi.org/10.1029/JB092iB08p08089>`__
-
-    .. [#ref_3] Langmuir CH, Bender JF (1984).
-        The geochemistry of oceanic basalts in the vicinity
-        of transform faults: Observations and implications.
-        Earth and Planetary Science Letters 69:107-127.
-        doi: `10.1016/0012-821X(84)90077-3 <https://dx.doi.org/10.1016/0012-821X(84)90077-3>`__
     """
     Na8 = 0.6074 - 3.523 * (Na2O + 0.00529 * MgO**2 - 0.9495) / (
         MgO - 0.05297 * MgO**2 - 8.133
@@ -96,7 +91,6 @@ def NaAt8MgO(Na2O: float | np.ndarray, MgO: float | np.ndarray) -> float | np.nd
     return Na8
 
 
-@update_docstring_references
 def SCSS(
     df: pd.DataFrame,
     T: float | np.ndarray,
@@ -106,7 +100,7 @@ def SCSS(
     outunit: str = "wt%",
 ) -> tuple[np.ndarray, np.ndarray]:
     r"""
-    Obtain the sulfur content at sulfate and sulfide saturation [#ref_1]_ [#ref_2]_.
+    Obtain the sulfur content at sulfate and sulfide saturation.
 
     Parameters
     -------------
@@ -135,43 +129,39 @@ def SCSS(
 
     .. math::
 
-        \begin{align}
         ln(X_S) = &10.07
-        - 1.151 \cdot (10^4 / T_K)
-        + 0.104 \cdot P_{kbar}\\
-        &- 7.1 \cdot X_{SiO_2}
-        - 14.02 \cdot X_{MgO}
-        - 14.164 \cdot X_{Al_2O_3}\\
-        \end{align}
+                   - 1.151 \cdot (10^4 / T_K)
+                   + 0.104 \cdot P_{kbar}\\
+                  &- 7.1 \cdot X_{SiO_2}
+                   - 14.02 \cdot X_{MgO}
+                   - 14.164 \cdot X_{Al_2O_3}\\
 
     For sulfide-liquid saturated systems, the sulfur content at sulfide saturation is
     given by the following:
 
     .. math::
 
-        \begin{align}
         ln(X_S) = &{-1.76}
-        - 0.474 \cdot (10^4 / T_K)
-        + 0.021 \cdot P_{kbar}\\
-        &+ 5.559 \cdot X_{FeO}
-        + 2.565 \cdot X_{TiO_2}
-        + 2.709 \cdot X_{CaO}\\
-        &- 3.192 \cdot X_{SiO_2}
-        - 3.049 \cdot X_{H_2O}\\
-        \end{align}
+                   - 0.474 \cdot (10^4 / T_K)
+                   + 0.021 \cdot P_{kbar}\\
+                  &+ 5.559 \cdot X_{FeO}
+                   + 2.565 \cdot X_{TiO_2}
+                   + 2.709 \cdot X_{CaO}\\
+                  &- 3.192 \cdot X_{SiO_2}
+                   - 3.049 \cdot X_{H_2O}\\
+
 
     References
     -----------
-    .. [#ref_1] Li, C., and Ripley, E.M. (2009).
-        Sulfur Contents at Sulfide-Liquid or Anhydrite Saturation in Silicate Melts:
-        Empirical Equations and Example Applications. Economic Geology 104, 405-412.
-        doi: `gsecongeo.104.3.405 <https://doi.org/10.2113/gsecongeo.104.3.405>`__
-
-    .. [#ref_2] Smythe, D.J., Wood, B.J., and Kiseeva, E.S. (2017).
-        The S content of silicate melts at sulfide saturation:
-        New experiments and a model incorporating the effects of sulfide composition.
-        American Mineralogist 102, 795-803.
-        doi: `10.2138/am-2017-5800CCBY <https://doi.org/10.2138/am-2017-5800CCBY>`__
+    * Li, C., and Ripley, E.M. (2009).
+      Sulfur Contents at Sulfide-Liquid or Anhydrite Saturation in Silicate Melts:
+      Empirical Equations and Example Applications. Economic Geology 104, 405-412.
+      doi: `gsecongeo.104.3.405 <https://doi.org/10.2113/gsecongeo.104.3.405>`__
+    * Smythe, D.J., Wood, B.J., and Kiseeva, E.S. (2017).
+      The S content of silicate melts at sulfide saturation:
+      New experiments and a model incorporating the effects of sulfide composition.
+      American Mineralogist 102, 795-803.
+      doi: `10.2138/am-2017-5800CCBY <https://doi.org/10.2138/am-2017-5800CCBY>`__
 
     Todo
     -----

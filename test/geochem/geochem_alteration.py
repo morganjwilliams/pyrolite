@@ -10,6 +10,7 @@ from pyrolite.geochem.alteration import (
     PIA,
     SAR,
     WIP,
+    AIOCG_xy,
     IshikawaAltIndex,
     SiTiIndex,
 )
@@ -63,6 +64,20 @@ class TestAlterationIndicies(unittest.TestCase):
         """Tests the Chlorite-carbonate-pyrite index."""
         df = self.df
         df["CCPI"] = CCPI(df)
+
+
+class TestAIOCG_xy(unittest.TestCase):
+    """Tests the AIOCG coordinate calculation."""
+
+    def setUp(self):
+        self.cols = ["Si", "Ca", "Mg", "Mn", "Fe", "Ti", "Na", "K", "Al"]
+        self.df = pd.DataFrame(
+            {k: v for k, v in zip(self.cols, np.random.rand(len(self.cols), 10))}
+        )
+
+    def test_AIOCG_xy(self):
+        df = self.df
+        df.loc[:, "AIOCG_x"], df.loc[:, "AIOCG_y"] = AIOCG_xy(df)
 
 
 if __name__ == "__main__":

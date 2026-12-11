@@ -34,7 +34,6 @@ class TestPyroliteDataFolder(unittest.TestCase):
 
 # get_additional_params
 
-# update_docstring_references
 
 if __name__ == "__main__":
     unittest.main()

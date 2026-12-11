@@ -6,12 +6,11 @@ estimation.
 from collections.abc import Callable
 
 import numpy as np
+import pandas as pd
 import scipy.linalg
 import scipy.optimize
-import pandas as pd
 
 from ..log import Handle
-from ..meta import update_docstring_references
 from ..missing import md_pattern
 from .eval import get_function_components
 from .helpers import _collect_lambda_outputs
@@ -240,7 +239,6 @@ def optimize_fit_components(
     return B, s, χ2
 
 
-@update_docstring_references
 def lambdas_optimize(
     df: pd.DataFrame | pd.Series,
     radii: np.ndarray,
@@ -255,7 +253,7 @@ def lambdas_optimize(
 ) -> pd.DataFrame | pd.Series:
     """
     Parameterises values based on linear combination of orthogonal polynomials
-    over a given set of values for independent variable `x`. [#ref_1]_
+    over a given set of values for independent variable `x`.
 
     Parameters
     -----------
@@ -292,9 +290,9 @@ def lambdas_optimize(
 
     References
     ----------
-    .. [#ref_1] O'Neill HSC (2016) The Smoothness and Shapes of Chondrite-normalized
-           Rare Earth Element Patterns in Basalts. J Petrology 57:1463-1508.
-           doi: `10.1093/petrology/egw047 <https://dx.doi.org/10.1093/petrology/egw047>`__
+    * O'Neill HSC (2016) The Smoothness and Shapes of Chondrite-normalized
+      Rare Earth Element Patterns in Basalts. J Petrology 57:1463-1508.
+      doi: `10.1093/petrology/egw047 <https://dx.doi.org/10.1093/petrology/egw047>`__
     """
     assert params is not None  # degree = len(params)
 

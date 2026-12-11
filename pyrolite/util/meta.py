@@ -106,28 +106,3 @@ def inargs(name: str, *funcs: Callable) -> bool:
     for f in funcs:
         args += list(inspect.signature(f).parameters)
     return name in set(args)
-
-
-def update_docstring_references(obj, ref: str = "ref"):
-    """
-    Updates docstring reference names to strings including the function name.
-    Decorator will return the same function with a modified docstring. Sphinx
-    likes unique names - specifically for citations, not so much for footnotes.
-
-    Parameters
-    -----------
-    obj : `func` | `class`
-        Class or function for which to update documentation references.
-    ref : str
-        String to replace with the object name.
-
-    Returns
-    -------
-    `func` | `class`
-        Object with modified docstring.
-    """
-    name = obj.__name__
-    if hasattr(obj, "__module__"):
-        name = obj.__module__ + "." + name
-    obj.__doc__ = str(obj.__doc__).replace(ref, name)
-    return obj

@@ -78,13 +78,13 @@ def plot_tetrads_components(
     drop0: bool = True,
     **kwargs,
 ) -> matplotlib.axes.Axes:
-    """
-    Individually plot the four tetrad components for one set of $\tau$s.
+    r"""
+    Individually plot the four tetrad components for one set of :math:`\tau` s.
 
     Parameters
     ----------
     taus : numpy.ndarray
-        1D array of $\tau$ tetrad function coefficients.
+        1D array of :math:`\tau` tetrad function coefficients.
     tetrad_params : list
         List of tetrad parameters, if defaults are not used.
     ax : matplotlib.axes.Axes
@@ -144,17 +144,17 @@ def plot_profiles(
     **kwargs,
 ) -> matplotlib.axes.Axes:
     r"""
-    Plot the reconstructed REE profiles of a 2D dataset of coefficients ($\lambda$s,
-    and optionally $\tau$s).
+    Plot the reconstructed REE profiles of a 2D dataset of coefficients (:math:`\lambda` s,
+    and optionally :math:`\tau` s).
 
     Parameters
     ----------
     coefficients : numpy.ndarray
-        2D array of $\lambda$ orthogonal polynomial coefficients, and optionally
-        including $\tau$ tetrad function coefficients in the last four columns
+        2D array of :math:`\lambda` orthogonal polynomial coefficients, and optionally
+        including :math:`\tau` tetrad function coefficients in the last four columns
         (where `tetrads=True`).
     tetrads : bool
-        Whether the coefficient array contains tetrad coefficients ($\tau$s).
+        Whether the coefficient array contains tetrad coefficients (:math:`\tau` s).
     params : list
         List of orthongonal polynomial parameters, if defaults are not used.
     tetrad_params : list

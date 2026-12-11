@@ -26,7 +26,6 @@ import pyrolite
 from pyrolite.geochem.norm import all_reference_compositions
 
 version = re.findall(r"^[\d]*.[\d]*.[\d]*", pyrolite.__version__)[0]
-release = pyrolite.__version__.replace(".dirty", "")
 
 
 # -- General configuration ------------------------------------------------
@@ -42,6 +41,7 @@ release = pyrolite.__version__.replace(".dirty", "")
 extensions = [
     "sphinx_book_theme",
     "sphinx.ext.autodoc",
+    # "sphinx.ext.autosummary",
     "sphinx.ext.doctest",
     "sphinx.ext.todo",
     "sphinx.ext.coverage",
@@ -52,7 +52,7 @@ extensions = [
     "myst_parser",
     "sphinx_gallery.gen_gallery",
 ]
-autosummary_generate = True
+# autosummary_generate = True
 
 napoleon_google_docstring = False
 napoleon_use_param = False
@@ -123,6 +123,7 @@ html_theme_options = {
     "use_fullscreen_button": False,
     "toc_title": "Sections",
     "show_navbar_depth": 1,
+    "max_navbar_depth": 3,
 }
 # Add any paths that contain custom static files (such as style sheets) here,
 # relative to this directory. They are copied after the builtin static files,

@@ -78,11 +78,11 @@ preferred-citation:
     - type: doi
       value: 10.21105/joss.02314
     - type: url
-      value: 'http://dx.doi.org/10.21105/joss.02314'
+      value: 'https://dx.doi.org/10.21105/joss.02314'
     - type: other
       value: 'urn:issn:2475-9066'
   title: 'pyrolite: Python for geochemistry'
-  url: 'http://dx.doi.org/10.21105/joss.02314'
+  url: 'https://dx.doi.org/10.21105/joss.02314'
   database: Crossref
   date-published: '2020-06-09'
   year: 2020

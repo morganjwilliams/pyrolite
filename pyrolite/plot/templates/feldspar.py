@@ -2,13 +2,11 @@ import matplotlib.axes
 
 from ...util.classification import FeldsparTernary as Feldspar
 from ...util.log import Handle
-from ...util.meta import update_docstring_references
 from ...util.plot.axes import init_axes
 
 logger = Handle(__name__)
 
 
-@update_docstring_references
 def FeldsparTernary(
     ax: matplotlib.axes.Axes | None = None,
     add_labels: bool = False,
@@ -20,7 +18,7 @@ def FeldsparTernary(
     """
     Simplified feldspar classifcation diagram, based on a version printed in the
     second edition of 'An Introduction to the Rock Forming Minerals' (Deer,
-    Howie and Zussman). [#ref_1]
+    Howie and Zussman).
 
     Parameters
     -----------
@@ -40,9 +38,9 @@ def FeldsparTernary(
 
     References
     -----------
-    .. [#ref_1] Deer, W. A., Howie, R. A., & Zussman, J. (2013).
-        An introduction to the rock-forming minerals (3rd ed.).
-        Mineralogical Society of Great Britain and Ireland.
+    * Deer, W. A., Howie, R. A., & Zussman, J. (2013).
+      An introduction to the rock-forming minerals (3rd ed.).
+      Mineralogical Society of Great Britain and Ireland.
     """
     ax = init_axes(ax=ax, projection="ternary", **kwargs)
 

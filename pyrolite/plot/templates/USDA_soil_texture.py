@@ -2,13 +2,11 @@ import matplotlib.axes
 
 from ...util.classification import USDASoilTexture as USDAclassifier
 from ...util.log import Handle
-from ...util.meta import sphinx_doi_link, update_docstring_references
 from ...util.plot.axes import init_axes
 
 logger = Handle(__name__)
 
 
-@update_docstring_references
 def USDASoilTexture(
     ax: matplotlib.axes.Axes | None = None,
     add_labels: bool = False,
@@ -16,8 +14,7 @@ def USDASoilTexture(
     **kwargs,
 ) -> matplotlib.axes.Axes:
     """
-    United States Department of Agriculture Soil Texture classification model
-    [#ref_1]_ [#ref_2]_.
+    United States Department of Agriculture Soil Texture classification model.
 
     Parameters
     ----------
@@ -34,20 +31,15 @@ def USDASoilTexture(
 
     References
     -----------
-    .. [#ref_1] Soil Science Division Staff (2017). Soil Survey Manual.
-                C. Ditzler, K. Scheffe, and H.C. Monger (eds.).
-                USDA Handbook 18. Government Printing Office, Washington, D.C.
-    .. [#ref_2] Thien, Steve J. (1979). A Flow Diagram for Teaching
-                Texture-by-Feel Analysis. Journal of Agronomic Education 8:54-55.
-                doi: {Thien1979}
+    * Soil Science Division Staff (2017). Soil Survey Manual.
+      C. Ditzler, K. Scheffe, and H.C. Monger (eds.).
+      USDA Handbook 18. Government Printing Office, Washington, D.C.
+    * Thien, Steve J. (1979). A Flow Diagram for Teaching
+      Texture-by-Feel Analysis. Journal of Agronomic Education 8:54-55.
+      doi: `10.2134/jae.1979.0054 <https://dx.doi.org/10.2134/jae.1979.0054>`__
     """
     ax = init_axes(ax=ax, projection="ternary", **kwargs)
 
     clf = USDAclassifier()
     ax = clf.add_to_axes(ax=ax, color=color, add_labels=add_labels, **kwargs)
     return ax
-
-
-USDASoilTexture.__doc__ = USDASoilTexture.__doc__.format(
-    Thien1979=sphinx_doi_link("10.2134/jae.1979.0054")
-)

@@ -13,7 +13,6 @@ from pyrolite.geochem.norm import Composition
 
 from ..util import units
 from ..util.log import Handle
-from ..util.meta import update_docstring_references
 from . import norm, parse, transform
 from .ind import REE, REY, _common_elements, _common_oxides
 from .ions import set_default_ionic_charges
@@ -599,7 +598,7 @@ class pyrochem:
     ) -> pd.DataFrame | pd.Series:
         r"""
         Calculates orthogonal polynomial coefficients (lambdas) for a given set of REE data,
-        normalised to a specific composition [#localref_1]_. Lambda factors are given for the
+        normalised to a specific composition. Lambda factors are given for the
         radii vs. ln(REE/NORM) polynomial combination.
 
         Parameters
@@ -625,9 +624,9 @@ class pyrochem:
 
         References
         ----------
-        .. [#localref_1] O’Neill HSC (2016) The Smoothness and Shapes of Chondrite-normalized
-               Rare Earth Element Patterns in Basalts. J Petrology 57:1463-1508.
-               doi: `10.1093/petrology/egw047 <https://dx.doi.org/10.1093/petrology/egw047>`__
+        * O'Neill HSC (2016) The Smoothness and Shapes of Chondrite-normalized
+          Rare Earth Element Patterns in Basalts. J Petrology 57:1463-1508.
+          doi: `10.1093/petrology/egw047 <https://dx.doi.org/10.1093/petrology/egw047>`__
 
         See Also
         --------
@@ -808,8 +807,3 @@ class pyrochem:
             Dataframe with new scale.
         """
         return self._obj * units.scale(in_unit, target_unit)
-
-
-pyrochem.lambda_lnREE = update_docstring_references(
-    pyrochem.lambda_lnREE, ref="localref"
-)

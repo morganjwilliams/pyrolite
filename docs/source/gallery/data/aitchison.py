@@ -33,7 +33,7 @@ plt.show()
 # .. [Aitchison1984] Aitchison, J., 1984.
 #    The statistical analysis of geochemical compositions.
 #    Journal of the International Association for Mathematical Geology 16, 531–564.
-#    `doi: 10.1007/BF01029316 <https://doi.org/10.1007/BF01029316>`__
+#    doi: `10.1007/BF01029316 <https://doi.org/10.1007/BF01029316>`__
 #
 # .. seealso::
 #

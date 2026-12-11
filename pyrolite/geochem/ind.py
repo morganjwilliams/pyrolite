@@ -16,11 +16,7 @@ import periodictable as pt
 from periodictable.formulas import Formula
 
 from ..util.log import Handle
-from ..util.meta import (
-    pyrolite_datafolder,
-    sphinx_doi_link,
-    update_docstring_references,
-)
+from ..util.meta import pyrolite_datafolder
 from ..util.text import remove_suffix, titlecase
 
 logger = Handle(__name__)
@@ -71,13 +67,11 @@ def common_elements(
 
     Notes
     ------
-
     Formulae cannot be used as members of a set, and hence sets returned will
     instead consist only of strings.
 
     Todo
     -----
-
     * Implement ordering for e.g. incompatibility.
     """
     elements = [el for el in pt.elements if not (str(el) == "n" or el.number > cutoff)]
@@ -419,7 +413,8 @@ def by_number(els: list[str], reverse: bool = False) -> list[str]:
 
 
 # RADII ################################################################################
-@update_docstring_references
+
+
 def get_ionic_radii(
     element: str | list[str],
     charge: int | None = None,
@@ -430,8 +425,7 @@ def get_ionic_radii(
     **kwargs,
 ) -> np.ndarray | pd.Series | float:
     """
-    Function to obtain ionic radii for a given ion and coordination [#ref_1]_
-    [#ref_2]_.
+    Function to obtain ionic radii for a given ion and coordination.
 
     Parameters
     -----------
@@ -447,11 +441,11 @@ def get_ionic_radii(
         List of strings specifying particular variants (here 'squareplanar' or
         'pyramidal', 'highspin' or 'lowspin').
     source : str
-        Name of the data source for ionic radii ('shannon' [#ref_1]_ or
-        'whittaker' [#ref_2]_).
+        Name of the data source for ionic radii ('shannon' or
+        'whittaker' ).
     pauling : bool
-        Whether to use the radii consistent with Pauling (1960) [#ref_3]_ from the
-        Shannon (1976) radii dataset [#ref_1]_.
+        Whether to use the radii consistent with Pauling (1960) from the
+        Shannon (1976) radii dataset.
 
     Returns
     --------
@@ -465,20 +459,20 @@ def get_ionic_radii(
     Shannon published two sets of radii. The first ('Crystal Radii') were using
     Shannon's value for :math:`r(O^{2-}_{VI})` of 1.26 Å, while the second
     ('Ionic Radii') is consistent with the Pauling (1960) value of
-    :math:`r(O^{2-}_{VI})` of 1.40 Å [#ref_3]_.
+    :math:`r(O^{2-}_{VI})` of 1.40 Å.
 
     References
     ----------
-    .. [#ref_1] Shannon RD (1976). Revised effective ionic radii and systematic
-            studies of interatomic distances in halides and chalcogenides.
-            Acta Crystallographica Section A 32:751-767.
-            doi: shannon1976
-    .. [#ref_2] Whittaker, E.J.W., Muntus, R., 1970.
-           Ionic radii for use in geochemistry.
-           Geochimica et Cosmochimica Acta 34, 945-956.
-           doi: whittaker_muntus1970
-    .. [#ref_3] Pauling, L., 1960. The Nature of the Chemical Bond.
-            Cornell University Press, Ithaca, NY.
+    * Shannon RD (1976). Revised effective ionic radii and systematic
+      studies of interatomic distances in halides and chalcogenides.
+      Acta Crystallographica Section A 32:751-767.
+      doi: `10.1107/S0567739476001551 <https://dx.doi.org/10.1107/S0567739476001551>`__
+    * Whittaker, E.J.W., Muntus, R., 1970.
+      Ionic radii for use in geochemistry.
+      Geochimica et Cosmochimica Acta 34, 945-956.
+      doi: `10.1016/0016-7037(70)90077-3 <https://dx.doi.org/10.1016/0016-7037(70)90077-3>`__
+    * Pauling, L., 1960. The Nature of the Chemical Bond.
+      Cornell University Press, Ithaca, NY.
 
     Todo
     -----
@@ -552,14 +546,6 @@ def get_ionic_radii(
 
 ordering = {"incompatibility": by_incompatibility, "number": by_number}
 
-# update doi links for radii
-
-get_ionic_radii.__doc__ = get_ionic_radii.__doc__.replace(
-    "shannon1976", sphinx_doi_link("10.1107/S0567739476001551")
-)
-get_ionic_radii.__doc__ = get_ionic_radii.__doc__.replace(
-    "whittaker_muntus1970", sphinx_doi_link("10.1016/0016-7037(70)90077-3")
-)
 # generate sets
 
 

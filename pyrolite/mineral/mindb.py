@@ -7,14 +7,13 @@ Accessing and modifying the database across multiple with multiple threads/proce
 *could* result in database corruption (e.g. through repeated truncation etc).
 """
 
-from periodictable.formulas import Formula
-
 import functools
 import json
 from pathlib import Path
 
 import pandas as pd
 import periodictable as pt
+from periodictable.formulas import Formula
 
 from ..util.log import Handle
 from ..util.meta import pyrolite_datafolder
@@ -165,7 +164,7 @@ def get_mineral_group(group: str = "") -> pd.DataFrame:
 
 def update_database(path: str | Path | None = None, **kwargs):
     """
-    Update the mineral composition database from the CSV.`
+    Update the mineral composition database from the CSV.
 
     Parameters
     -----------

@@ -415,7 +415,7 @@ plt.show()
 #
 #   O’Neill, H.S.C., 2016. The Smoothness and Shapes of Chondrite-normalized Rare Earth
 #   Element Patterns in Basalts. J Petrology 57, 1463–1508.
-#   `doi: 10.1093/petrology/egw047 <https://doi.org/10.1093/petrology/egw047>`__.
+#   doi: `10.1093/petrology/egw047 <https://doi.org/10.1093/petrology/egw047>`__.
 #
 # If you're using  :mod:`pyrolite`'s implementation of `lambdas` in your research,
 # please consider citing a recent publication directly related to this:

@@ -7,26 +7,24 @@ Todo
 * Petrological classifiers: QAPF (aphanitic/phaneritic),
   gabbroic Pyroxene-Olivine-Plagioclase,
   ultramafic Olivine-Orthopyroxene-Clinopyroxene
+
 """
 
 import json
 from collections.abc import Callable
+from typing import Literal
 
 import matplotlib.axes
 import matplotlib.lines
 import matplotlib.patches
+import matplotlib.path
 import matplotlib.text
 import numpy as np
 import pandas as pd
 from matplotlib.projections import get_projection_class
 
 from .log import Handle
-from .meta import (
-    pyrolite_datafolder,
-    sphinx_doi_link,
-    subkwargs,
-    update_docstring_references,
-)
+from .meta import pyrolite_datafolder, subkwargs
 from .plot.axes import init_axes
 from .plot.helpers import get_centroid, get_visual_center
 from .plot.style import patchkwargs
@@ -201,6 +199,8 @@ class PolygonClassifier:
         add_labels: bool = False,
         which_labels: str = "ID",
         which_ids: list[str] | None = None,
+        xscale: Literal["linear", "log"] = "linear",
+        yscale: Literal["linear", "log"] = "linear",
         **kwargs,
     ) -> matplotlib.axes.Axes:
         """
@@ -222,6 +222,10 @@ class PolygonClassifier:
             List of field IDs corresponding to the polygons to add to the axes object.
             (e.g. for TAS, ['F', 'T1'] to plot the Foidite and Trachyte fields).
             An empty list corresponds to plotting all the polygons.
+        xscale : Literal["linear", "log"]
+            Scale for the x-axis - 'linear' or 'log'.
+        yscale : Literal["linear", "log"]
+            Scale for the y-axis - 'linear' or 'log'.
 
         Returns
         --------
@@ -232,8 +236,18 @@ class PolygonClassifier:
         * Will rescale to the extent of the fields if limits not specified.
         * Will use IDs/keys for fields as labels if names not specified.
         """
+        if xscale not in ["linear", "log"]:
+            raise ValueError(f"xscale must be 'linear' or 'log', not {xscale}.")
+        if yscale not in ["linear", "log"]:
+            raise ValueError(f"yscale must be 'linear' or 'log', not {yscale}.")
+
         if ax is None:
-            ax: matplotlib.axes.Axes = init_axes(projection=self.projection, **kwargs)
+            ax: matplotlib.axes.Axes = init_axes(
+                projection=self.projection,
+                xscale=xscale,
+                yscale=yscale,
+                **kwargs,
+            )
         else:
             if self.projection and not isinstance(
                 ax, get_projection_class(self.projection)
@@ -360,11 +374,203 @@ class PolygonClassifier:
         return ax
 
 
-@update_docstring_references
+class AIOCG(PolygonClassifier):
+    """
+    AIOCG Diagram classifier from Montreuil et al. (2013).
+
+    Parameters
+    -----------
+    name : :class:`str`
+        A name for the classifier model.
+    axes : :class:`list` | :class:`tuple`
+        Names of the axes corresponding to the polygon coordinates.
+    fields : :class:`dict`
+        Dictionary describing indiviudal polygons, with identifiers as keys and
+        dictionaries containing 'name' and 'fields' items.
+    scale : :class:`float`
+        Default maximum scale for the axes. Typically 100 (wt%) or 1 (fractional).
+    xlim : :class:`tuple`
+        Default x-limits for this classifier for plotting.
+    ylim : :class:`tuple`
+        Default y-limits for this classifier for plotting.
+
+    References
+    -----------
+    * Montreuil, J. F., Corriveau, L., and Grunsky, E. C.(2013).
+      Compositional data analysis of hydrothermal alteration in IOCG systems,
+      Great Bear magmatic zone, Canada: to each alteration type its own geochemical signature.
+      Geochemistry: Exploration, Environment, Analysis, 13 (4):229-247.
+      doi: `10.1144/geochem2011-101 <https://dx.doi.org/10.1144/geochem2011-101>`__
+    """
+
+    def __init__(self, **kwargs):
+        src = pyrolite_datafolder(subfolder="models") / "AIOCG" / "config.json"
+        with open(src, "r") as f:
+            config = json.load(f)
+        self.minerals = config.pop("minerals", {})
+        super().__init__(**{**config, **kwargs})
+
+    def add_to_axes(
+        self,
+        ax=None,
+        fill=False,
+        axes_scale=1.0,
+        add_labels=False,
+        label_at_centroid=True,
+        add_minerals: bool = True,
+        **kwargs,
+    ) -> matplotlib.axes.Axes:
+        """
+        Add the AIOCG fields from the classifier to an axis.
+
+        Parameters
+        ----------
+        add_labels : :class:`bool`
+            Whether to add labels at polygon centroids.
+        ax : :class:`matplotlib.axes.Axes`
+            Axis to add the polygons to.
+        fill : :class:`bool`
+            Whether to fill the polygons.
+        axes_scale : :class:`float`
+            Maximum scale for the axes. Typically 100 (for wt%) or 1 (fractional).
+        label_at_centroid : bool
+            Whether to label the fields at the centroid (True) or at the visual
+            center of the field (False).
+        add_minerals : bool
+            Whether to add stochastic reference minerals to the diagram.
+
+        Returns
+        --------
+        ax : :class:`matplotlib.axes.Axes`
+        """
+        # use and override the default add_to_axes
+        ax = self._add_polygons_to_axes(
+            ax=ax,
+            fill=fill,
+            axes_scale=axes_scale,
+            add_labels=False,
+            **kwargs,
+        )
+
+        if not label_at_centroid:
+            # Calculate the effective vertical exaggeration that
+            # produces nice positioning of labels. The true vertical
+            # exaggeration is increased by a scale_factor because
+            # the text labels are typically wider than they are long,
+            # so we want to promote the labels
+            # being placed at the widest part of the field.
+            scale_factor = 1.5
+            p = ax.transData.transform([[0.0, 0.0], [1.0, 1.0]])
+            yx_scaling = (p[1][1] - p[0][1]) / (p[1][0] - p[0][0]) * scale_factor
+
+        rescale_by = 1.0
+        if (axes_scale is not None) and not np.isclose(
+            self.default_scale, axes_scale
+        ):  # rescale polygons to fit ax
+            rescale_by = axes_scale / self.default_scale
+
+        if add_labels:
+            for cfg in self.fields.values():
+                if cfg["poly"]:
+                    verts = np.array(_read_poly(cfg["poly"])) * rescale_by
+                    _poly = matplotlib.patches.Polygon(verts)
+                    if label_at_centroid:
+                        x, y = get_centroid(_poly)
+                    else:
+                        x, y = get_visual_center(_poly, yx_scaling)
+                    label = cfg["name"][0]
+                    ax.annotate(
+                        "\n".join(label.split()),
+                        xy=(x, y),
+                        ha="center",
+                        va="center",
+                        fontsize=kwargs.get("fontsize", 8),
+                        **subkwargs(kwargs, ax.annotate),
+                    )
+        if add_minerals and self.minerals:
+            m = {k: np.array(v) * rescale_by for k, v in self.minerals.items()}
+            xy = np.array(list(m.values()))
+            ax.scatter(
+                xy[:, 0],
+                xy[:, 1],
+                marker="s",
+                c="0.5",
+                edgecolors="k",
+                s=kwargs.get("markersize", 20),
+                zorder=3,
+                clip_on=False,
+            )
+
+            akw = {
+                "textcoords": "offset points",
+                "fontsize": kwargs.get("fontsize", 9) - 2,
+                "annotation_clip": False,
+            }
+            ax.annotate(
+                "Actinolite",
+                m["Actinolite"],
+                xytext=(-4, 0),
+                ha="right",
+                va="top",
+                **akw,
+            )
+            ax.annotate(
+                "Albite", m["Albite"], xytext=(4, 0), ha="left", va="top", **akw
+            )
+            ax.annotate(
+                "Almandine", m["Almandine"], xytext=(0, -2), ha="left", va="top", **akw
+            )
+            ax.annotate(
+                "Biotite (annite)",
+                m["Biotite (annite)"],
+                xytext=(0, 6),
+                ha="center",
+                va="bottom",
+                **akw,
+            )
+            ax.annotate(
+                "Diopside", m["Diopside"], xytext=(-4, 0), ha="right", va="top", **akw
+            )
+            ax.annotate(
+                "Fe-actinolite",
+                m["Fe-actinolite"],
+                xytext=(-2, 0),
+                ha="right",
+                va="top",
+                **akw,
+            )
+            ax.annotate(
+                "Fe-chlorite",
+                m["Fe-chlorite (chamosite)"],
+                xytext=(0, 6),
+                ha="center",
+                va="bottom",
+                **akw,
+            )
+            ax.annotate(
+                "Magnetite\nHematite",
+                m["Magnetite/Hematite"],
+                xytext=(4, 0),
+                ha="left",
+                va="bottom",
+                **akw,
+            )
+            ax.annotate(
+                "K-feldspar",
+                m["K-feldspar"],
+                xytext=(0, 6),
+                ha="center",
+                va="bottom",
+                **akw,
+            )
+
+        return ax
+
+
 class TAS(PolygonClassifier):
     """
-    Total-alkali Silica Diagram classifier from Middlemost (1994) [#ref_1]_,
-    a closed-polygon variant after Le Bas et al. (1992) [#ref_2]_.
+    Total-alkali Silica Diagram classifier from Middlemost (1994),
+    a closed-polygon variant after Le Bas et al. (1992).
 
     Parameters
     -----------
@@ -386,20 +592,20 @@ class TAS(PolygonClassifier):
 
     References
     -----------
-    .. [#ref_1] Middlemost, E. A. K. (1994).
-                Naming materials in the magma/igneous rock system.
-                Earth-Science Reviews, 37(3), 215-224.
-                doi: {Middlemost1994}
-    .. [#ref_2] Le Bas, M.J., Le Maitre, R.W., Woolley, A.R. (1992).
-                The construction of the Total Alkali-Silica chemical
-                classification of volcanic rocks.
-                Mineralogy and Petrology 46, 1-22.
-                doi: {LeBas1992}
-    .. [#ref_3] Le Maitre, R.W. (2002). Igneous Rocks: A Classification and Glossary
-                of Terms : Recommendations of International Union of Geological
-                Sciences Subcommission on the Systematics of Igneous Rocks.
-                Cambridge University Press, 236pp.
-                doi: {LeMaitre2002}
+    * Middlemost, E. A. K. (1994).
+      Naming materials in the magma/igneous rock system.
+      Earth-Science Reviews, 37(3), 215-224.
+      doi: `10.1016/0012-8252(94)90029-9 <https://dx.doi.org/10.1016/0012-8252(94)90029-9>`__
+    * Le Bas, M.J., Le Maitre, R.W., Woolley, A.R. (1992).
+      The construction of the Total Alkali-Silica chemical
+      classification of volcanic rocks.
+      Mineralogy and Petrology 46, 1-22.
+      doi: `10.1007/BF01160698 <https://dx.doi.org/10.1007/BF01160698>`__
+    * Le Maitre, R.W. (2002). Igneous Rocks: A Classification and Glossary
+      of Terms : Recommendations of International Union of Geological
+      Sciences Subcommission on the Systematics of Igneous Rocks.
+      Cambridge University Press, 236pp.
+      doi: `10.1017/CBO9780511535581 <https://dx.doi.org/10.1017/CBO9780511535581>`__
     """
 
     def __init__(self, which_model: str | None = None, **kwargs):
@@ -533,11 +739,9 @@ class TAS(PolygonClassifier):
         return ax
 
 
-@update_docstring_references
 class USDASoilTexture(PolygonClassifier):
     """
-    United States Department of Agriculture Soil Texture classification model
-    [#ref_1]_ [#ref_2]_.
+    United States Department of Agriculture Soil Texture classification model.
 
     Parameters
     -----------
@@ -551,12 +755,12 @@ class USDASoilTexture(PolygonClassifier):
 
     References
     -----------
-    .. [#ref_1] Soil Science Division Staff (2017). Soil Survey Manual.
-                C. Ditzler, K. Scheffe, and H.C. Monger (eds.).
-                USDA Handbook 18. Government Printing Office, Washington, D.C.
-    .. [#ref_2] Thien, Steve J. (1979). A Flow Diagram for Teaching
-                Texture-by-Feel Analysis. Journal of Agronomic Education 8:54-55.
-                doi: {Thien1979}
+    * Soil Science Division Staff (2017). Soil Survey Manual.
+      C. Ditzler, K. Scheffe, and H.C. Monger (eds.).
+      USDA Handbook 18. Government Printing Office, Washington, D.C.
+    * Thien, Steve J. (1979). A Flow Diagram for Teaching
+      Texture-by-Feel Analysis. Journal of Agronomic Education 8:54-55.
+      doi: `10.2134/jae.1979.0054 <https://dx.doi.org/10.2134/jae.1979.0054>`__
     """
 
     def __init__(self, **kwargs):
@@ -571,11 +775,9 @@ class USDASoilTexture(PolygonClassifier):
         super().__init__(**poly_config)
 
 
-@update_docstring_references
 class QAP(PolygonClassifier):
     """
-    IUGS QAP ternary classification
-    [#ref_1]_ [#ref_2]_.
+    IUGS QAP ternary classification.
 
     Parameters
     -----------
@@ -589,15 +791,15 @@ class QAP(PolygonClassifier):
 
     References
     -----------
-    .. [#ref_1] Streckeisen, A. (1974). Classification and nomenclature of plutonic
-                rocks: recommendations of the IUGS subcommission on the systematics
-                of Igneous Rocks. Geol Rundsch 63, 773-786.
-                doi: {Streckeisen1974}
-    .. [#ref_2] Le Maitre,R.W. (2002). Igneous Rocks: A Classification and Glossary
-                of Terms : Recommendations of International Union of Geological
-                Sciences Subcommission on the Systematics of Igneous Rocks.
-                Cambridge University Press, 236pp
-                doi: {LeMaitre2002}
+    * Streckeisen, A. (1974). Classification and nomenclature of plutonic
+      rocks: recommendations of the IUGS subcommission on the systematics
+      of Igneous Rocks. Geol Rundsch 63, 773-786.
+      doi: `10.1007/BF01820841 <https://dx.doi.org/10.1007/BF01820841>`__
+    * Le Maitre,R.W. (2002). Igneous Rocks: A Classification and Glossary
+      of Terms : Recommendations of International Union of Geological
+      Sciences Subcommission on the Systematics of Igneous Rocks.
+      Cambridge University Press, 236pp
+      doi: `10.1017/CBO9780511535581 <https://dx.doi.org/10.1017/CBO9780511535581>`__
     """
 
     def __init__(self, **kwargs):
@@ -610,7 +812,6 @@ class QAP(PolygonClassifier):
         super().__init__(**poly_config)
 
 
-@update_docstring_references
 class FeldsparTernary(PolygonClassifier):
     """
     Simplified feldspar diagram classifier, based on a version printed in the
@@ -633,9 +834,9 @@ class FeldsparTernary(PolygonClassifier):
 
     References
     -----------
-    .. [#ref_1] Deer, W. A., Howie, R. A., & Zussman, J. (2013).
-        An introduction to the rock-forming minerals (3rd ed.).
-        Mineralogical Society of Great Britain and Ireland.
+    * Deer, W. A., Howie, R. A., & Zussman, J. (2013).
+      An introduction to the rock-forming minerals (3rd ed.).
+      Mineralogical Society of Great Britain and Ireland.
     """
 
     def __init__(self, **kwargs):
@@ -672,10 +873,9 @@ class PeralkalinityClassifier:
         return out
 
 
-@update_docstring_references
 class JensenPlot(PolygonClassifier):
     """
-    Jensen Plot for classification of subalkaline volcanic rocks  [#ref_1]_.
+    Jensen Plot for classification of subalkaline volcanic rocks.
 
     Parameters
     -----------
@@ -689,9 +889,9 @@ class JensenPlot(PolygonClassifier):
 
     References
     -----------
-    .. [#ref_1] Jensen, L. S. (1976). A new cation plot for classifying
-                sub-alkaline volcanic rocks.
-                Ontario Division of Mines. Miscellaneous Paper No. 66.
+    * Jensen, L. S. (1976). A new cation plot for classifying
+      sub-alkaline volcanic rocks.
+      Ontario Division of Mines. Miscellaneous Paper No. 66.
 
     Notes
     -----
@@ -770,11 +970,9 @@ class SpinelFeBivariate(PolygonClassifier):
         super().__init__(**poly_config)
 
 
-@update_docstring_references
 class Pettijohn(PolygonClassifier):
     """
-    Pettijohn (1973) sandstones classification
-    [#ref_1]_.
+    Pettijohn (1973) sandstones classification.
 
     Parameters
     -----------
@@ -788,9 +986,9 @@ class Pettijohn(PolygonClassifier):
 
     References
     -----------
-    .. [#ref_1] Pettijohn, F. J., Potter, P. E. and Siever, R. (1973).
-                Sand  and Sandstone. New York, Springer-Verlag. 618p.
-                doi: {Pettijohn1973}
+    * Pettijohn, F. J., Potter, P. E. and Siever, R. (1973).
+      Sand  and Sandstone. New York, Springer-Verlag. 618p.
+      doi: `10.1007/978-1-4615-9974-6 <https://dx.doi.org/10.1007/978-1-4615-9974-6>`__
     """
 
     def __init__(self, **kwargs):
@@ -807,11 +1005,9 @@ class Pettijohn(PolygonClassifier):
         super().__init__(**poly_config)
 
 
-@update_docstring_references
 class Herron(PolygonClassifier):
     """
-    Herron (1988) sandstones classification
-    [#ref_1]_.
+    Herron (1988) sandstones classification.
 
     Parameters
     -----------
@@ -825,11 +1021,11 @@ class Herron(PolygonClassifier):
 
     References
     -----------
-    .. [#ref_1] Herron, M.M. (1988).
-                Geochemical classification of terrigenous sands and shales
-                from core or log data.
-                Journal of Sedimentary Research, 58(5), pp.820-829.
-                doi: {Herron1988}
+    * Herron, M.M. (1988).
+      Geochemical classification of terrigenous sands and shales
+      from core or log data.
+      Journal of Sedimentary Research, 58(5), pp.820-829.
+      doi: `10.1306/212F8E77-2B24-11D7-8648000102C1865D <https://dx.doi.org/10.1306/212F8E77-2B24-11D7-8648000102C1865D>`__
     """
 
     def __init__(self, **kwargs):
@@ -846,21 +1042,169 @@ class Herron(PolygonClassifier):
         super().__init__(**poly_config)
 
 
-TAS.__doc__ = TAS.__doc__.format(
-    LeBas1992=sphinx_doi_link("10.1007/BF01160698"),
-    Middlemost1994=sphinx_doi_link("10.1016/0012-8252(94)90029-9"),
-    LeMaitre2002=sphinx_doi_link("10.1017/CBO9780511535581"),
-)
-USDASoilTexture.__doc__ = USDASoilTexture.__doc__.format(
-    Thien1979=sphinx_doi_link("10.2134/jae.1979.0054")
-)
-QAP.__doc__ = QAP.__doc__.format(
-    Streckeisen1974=sphinx_doi_link("10.1007/BF01820841"),
-    LeMaitre2002=sphinx_doi_link("10.1017/CBO9780511535581"),
-)
-Pettijohn.__doc__ = Pettijohn.__doc__.format(
-    Pettijohn1973=sphinx_doi_link("10.1007/978-1-4615-9974-6"),
-)
-Herron.__doc__ = Herron.__doc__.format(
-    Herron1988=sphinx_doi_link("10.1306/212F8E77-2B24-11D7-8648000102C1865D"),
-)
+class Magnetite(PolygonClassifier):
+    """
+    Magnetite trace element discrimination diagrams for mineral deposit types
+    from Dupuis and Beaudoin (2011). Fields are defined on log-log axes
+    for concentrations in wt%.
+
+    Parameters
+    -----------
+    which_model : str
+        Diagram to use: 'TiV_CaAlMn' (Ca+Al+Mn vs Ti+V; default) or
+        'TiV_NiCrMn' (Ni/(Cr+Mn) vs Ti+V).
+    name : str
+        A name for the classifier model.
+    axes : dict
+        Mapping from plot axes to variables to be used for labels.
+    fields : dict
+        Dictionary describing indiviudal polygons, with identifiers as keys and
+        dictionaries containing 'name' and 'fields' items.
+    xlim : tuple
+        Default x-limits for this classifier for plotting.
+    ylim : tuple
+        Default y-limits for this classifier for plotting.
+
+    References
+    -----------
+    * Dupuis, C., Beaudoin, G. (2011).
+      Discriminant diagrams for iron oxide trace element fingerprinting
+      of mineral deposit types. Mineralium Deposita 46, 319-335.
+      doi: `10.1007/s00126-011-0334-y <https://dx.doi.org/10.1007/s00126-011-0334-y>`__
+    * Nadoll, P. (2011).
+      Geochemistry of magnetite from hydrothermal ore deposits and host rocks -
+      Case studies from the Proterozoic Belt Supergroup, Cu-Mo-porphyry + skarn
+      and Climax-Mo deposits in the western United States.
+      hdl: `hdl.handle.net/2292/7512 <https://hdl.handle.net/2292/7512>`__
+    * Nadoll, P., Angerer, T., Mauk, J. L., French, D., & Walshe, J. (2014).
+      The chemistry of hydrothermal magnetite: A review. Ore Geology Reviews, 61, 1-32.
+      doi: `10.1016/j.oregeorev.2013.12.013 <https://dx.doi.org/10.1016/j.oregeorev.2013.12.013>`__
+    """
+
+    models = ("TiV_CaAlMn", "TiV_NiCrMn")
+
+    def __init__(self, which_model: str | None = None, **kwargs):
+        which_model = which_model or self.models[0]
+        if which_model not in self.models:
+            raise ValueError(
+                f"{which_model} is not a valid model; choose from {', '.join(self.models)}"
+            )
+        src = (
+            pyrolite_datafolder(subfolder="models")
+            / "Magnetite"
+            / f"config_{which_model}.json"
+        )
+        with open(src, "r") as f:
+            config = json.load(f)
+        super().__init__(**{**config, **kwargs})
+
+    def predict(
+        self,
+        X: np.ndarray[tuple[int, int], np.dtype[np.number]] | pd.DataFrame,
+        data_scale=None,
+    ) -> pd.Series:
+        """
+        Classify samples; point-in-polygon tests are done in log10 space, where
+        the field boundaries are straight lines.
+
+        Parameters
+        -----------
+        X : numpy.ndarray | pandas.DataFrame
+            Data to classify (wt%). Dataframes must contain the axis components.
+        data_scale : float
+            Maximum scale for the data. Typically 100 (wt%) or 1 (fractional).
+
+        Returns
+        -------
+        pandas.Series
+            Classifier predictions; 'none' for samples outside all fields.
+        """
+        if isinstance(X, pd.DataFrame):
+            idx, X = X.index, X.loc[:, self.axis_components].values
+        else:
+            idx = np.arange(X.shape[0])
+        rescale_by = 1.0
+        if data_scale is not None and not np.isclose(self.default_scale, data_scale):
+            rescale_by = self.default_scale / data_scale
+        with np.errstate(divide="ignore", invalid="ignore"):
+            X = np.log10(np.asarray(X, dtype=float) * rescale_by)
+
+        classes = [k for (k, cfg) in self.fields.items() if cfg["poly"]]
+        inside = np.array(
+            [
+                matplotlib.path.Path(
+                    np.log10(_read_poly(self.fields[k]["poly"]))
+                ).contains_points(X)
+                for k in classes
+            ]
+        ).T
+        out = pd.Series(
+            np.array(classes, dtype=object)[inside.argmax(axis=1)], index=idx
+        )
+        out[~inside.any(axis=1)] = "none"
+        return out
+
+    def add_to_axes(
+        self,
+        ax: matplotlib.axes.Axes | None = None,
+        fill: bool = False,
+        axes_scale: float = 1.0,
+        add_labels: bool = False,
+        which_labels: str = "ID",
+        which_ids: list[str] | None = None,
+        **kwargs,
+    ) -> matplotlib.axes.Axes:
+        """
+        Add the fields from the classifier to an axis, with log-scaled axes.
+
+        Parameters
+        ----------
+        ax : matplotlib.axes.Axes
+            Axis to add the polygons to.
+        fill : bool
+            Whether to fill the polygons.
+        axes_scale : float
+            Maximum scale for the axes. Typically 100 (for wt%) or 1 (fractional).
+        add_labels : bool
+            Whether to add labels at the (log-space) polygon centroids.
+        which_labels : str
+            Which data to use for field labels - field 'name' or 'ID'.
+        which_ids : list
+            List of field IDs corresponding to the polygons to add to the axes object.
+
+        Returns
+        --------
+        ax : matplotlib.axes.Axes
+        """
+        ax = self._add_polygons_to_axes(
+            ax=ax,
+            fill=fill,
+            axes_scale=axes_scale,
+            add_labels=False,
+            which_ids=which_ids,
+            **kwargs,
+        )
+        ax.set(
+            xscale="log",
+            yscale="log",
+            **{f"{a}label": var for a, var in self.axes.items()},
+        )
+        if add_labels:
+            rescale_by = axes_scale / self.default_scale
+            use_keys = not which_labels.lower().startswith("name")
+            for k, cfg in self.fields.items():
+                if cfg["poly"] and (which_ids is None or k in which_ids):
+                    label = k if use_keys else cfg["name"][0]
+                    verts = np.log10(np.array(_read_poly(cfg["poly"])) * rescale_by)
+                    x, y = 10 ** np.array(
+                        get_centroid(matplotlib.patches.Polygon(verts))
+                    )
+                    ax.annotate(
+                        "\n".join(label.split()),
+                        xy=(x, y),
+                        ha="center",
+                        va="center",
+                        fontsize=kwargs.get("fontsize", 8),
+                        **subkwargs(kwargs, ax.annotate),
+                    )
+        return ax

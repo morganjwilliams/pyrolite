@@ -3,7 +3,6 @@ import pandas as pd
 
 from ...geochem.ind import get_ionic_radii
 from ..log import Handle
-from ..meta import update_docstring_references
 from .eval import get_function_components
 from .oneill import lambdas_ONeill2016
 from .opt import lambdas_optimize
@@ -12,7 +11,6 @@ from .params import _get_params
 logger = Handle(__name__)
 
 
-@update_docstring_references
 def calc_lambdas(
     df: pd.DataFrame,
     params: list | str | None = None,
@@ -28,7 +26,7 @@ def calc_lambdas(
 ) -> pd.DataFrame:
     """
     Parameterises values based on linear combination of orthogonal polynomials
-    over a given set of values for independent variable `x` [#ref_1]_ .
+    over a given set of values for independent variable `x` .
     This function expects to recieve data already normalised and log-transformed.
 
     Parameters
@@ -38,7 +36,7 @@ def calc_lambdas(
     params : list | str
         Pre-computed parameters for the orthogonal polynomials (a list of tuples).
         Optionally specified, otherwise defaults the parameterisation as in
-        O'Neill (2016). [#ref_1]_ If a string is supplied, `"O'Neill (2016)"` or
+        O'Neill (2016). If a string is supplied, `"O'Neill (2016)"` or
         similar will give the original defaults, while `"full"` will use all
         of the REE (including Eu) as a basis for the orthogonal polynomials.
     degree : int
@@ -71,9 +69,10 @@ def calc_lambdas(
 
     References
     ----------
-    .. [#ref_1] O'Neill HSC (2016) The Smoothness and Shapes of Chondrite-normalized
-           Rare Earth Element Patterns in Basalts. J Petrology 57:1463-1508.
-           doi: `10.1093/petrology/egw047 <https://dx.doi.org/10.1093/petrology/egw047>`__
+    * O'Neill HSC (2016) The Smoothness and Shapes of Chondrite-normalized
+      Rare Earth Element Patterns in Basalts. J Petrology 57:1463-1508.
+      doi: `10.1093/petrology/egw047 <https://dx.doi.org/10.1093/petrology/egw047>`__
+
     """
 
     # parameters should be set here, and only once; these define the inividual
