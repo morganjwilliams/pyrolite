@@ -2,7 +2,6 @@ import matplotlib.axes
 
 from ...util.classification import QAP as QAPclassifer
 from ...util.log import Handle
-from ...util.meta import sphinx_doi_link
 from ...util.plot.axes import init_axes
 
 logger = Handle(__name__)
@@ -34,7 +33,7 @@ def QAP(
     * Streckeisen, A. Classification and nomenclature of plutonic rocks
       recommendations of the IUGS subcommission on the systematics of
       Igneous Rocks. Geol Rundsch 63, 773-786 (1974).
-      doi: {Streckeisen1974}
+      doi: `10.1007/BF01820841 <https://dx.doi.org/10.1007/BF01820841>`__
     * Le Maitre,R.W. 2002. Igneous Rocks: A Classification and Glossary
       of Terms : Recommendations of International Union of Geological
       Sciences Subcommission on the Systematics of Igneous Rocks.
@@ -47,6 +46,3 @@ def QAP(
         ax=ax, color=color, add_labels=add_labels, which_labels=which_labels, **kwargs
     )
     return ax
-
-
-QAP.__doc__ = QAP.__doc__.format(Streckeisen1974=sphinx_doi_link("10.1007/BF01820841"))

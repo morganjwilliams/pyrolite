@@ -16,7 +16,7 @@ import periodictable as pt
 from periodictable.formulas import Formula
 
 from ..util.log import Handle
-from ..util.meta import pyrolite_datafolder, sphinx_doi_link
+from ..util.meta import pyrolite_datafolder
 from ..util.text import remove_suffix, titlecase
 
 logger = Handle(__name__)
@@ -466,11 +466,11 @@ def get_ionic_radii(
     * Shannon RD (1976). Revised effective ionic radii and systematic
       studies of interatomic distances in halides and chalcogenides.
       Acta Crystallographica Section A 32:751-767.
-      doi: shannon1976
+      doi: `10.1107/S0567739476001551 <https://dx.doi.org/10.1107/S0567739476001551>`__
     * Whittaker, E.J.W., Muntus, R., 1970.
       Ionic radii for use in geochemistry.
       Geochimica et Cosmochimica Acta 34, 945-956.
-      doi: whittaker_muntus1970
+      doi: `10.1016/0016-7037(70)90077-3 <https://dx.doi.org/10.1016/0016-7037(70)90077-3>`__
     * Pauling, L., 1960. The Nature of the Chemical Bond.
       Cornell University Press, Ithaca, NY.
 
@@ -546,14 +546,6 @@ def get_ionic_radii(
 
 ordering = {"incompatibility": by_incompatibility, "number": by_number}
 
-# update doi links for radii
-
-get_ionic_radii.__doc__ = get_ionic_radii.__doc__.replace(
-    "shannon1976", sphinx_doi_link("10.1107/S0567739476001551")
-)
-get_ionic_radii.__doc__ = get_ionic_radii.__doc__.replace(
-    "whittaker_muntus1970", sphinx_doi_link("10.1016/0016-7037(70)90077-3")
-)
 # generate sets
 
 

@@ -24,7 +24,7 @@ import pandas as pd
 from matplotlib.projections import get_projection_class
 
 from .log import Handle
-from .meta import pyrolite_datafolder, sphinx_doi_link, subkwargs
+from .meta import pyrolite_datafolder, subkwargs
 from .plot.axes import init_axes
 from .plot.helpers import get_centroid, get_visual_center
 from .plot.style import patchkwargs
@@ -400,7 +400,7 @@ class AIOCG(PolygonClassifier):
       Compositional data analysis of hydrothermal alteration in IOCG systems,
       Great Bear magmatic zone, Canada: to each alteration type its own geochemical signature.
       Geochemistry: Exploration, Environment, Analysis, 13 (4):229-247.
-      doi:{Montreuil2013}
+      doi: `10.1144/geochem2011-101 <https://dx.doi.org/10.1144/geochem2011-101>`__
     """
 
     def __init__(self, **kwargs):
@@ -595,17 +595,17 @@ class TAS(PolygonClassifier):
     * Middlemost, E. A. K. (1994).
       Naming materials in the magma/igneous rock system.
       Earth-Science Reviews, 37(3), 215-224.
-      doi: {Middlemost1994}
+      doi: `10.1016/0012-8252(94)90029-9 <https://dx.doi.org/10.1016/0012-8252(94)90029-9>`__
     * Le Bas, M.J., Le Maitre, R.W., Woolley, A.R. (1992).
       The construction of the Total Alkali-Silica chemical
       classification of volcanic rocks.
       Mineralogy and Petrology 46, 1-22.
-      doi: {LeBas1992}
+      doi: `10.1007/BF01160698 <https://dx.doi.org/10.1007/BF01160698>`__
     * Le Maitre, R.W. (2002). Igneous Rocks: A Classification and Glossary
       of Terms : Recommendations of International Union of Geological
       Sciences Subcommission on the Systematics of Igneous Rocks.
       Cambridge University Press, 236pp.
-      doi: {LeMaitre2002}
+      doi: `10.1017/CBO9780511535581 <https://dx.doi.org/10.1017/CBO9780511535581>`__
     """
 
     def __init__(self, which_model: str | None = None, **kwargs):
@@ -760,7 +760,7 @@ class USDASoilTexture(PolygonClassifier):
       USDA Handbook 18. Government Printing Office, Washington, D.C.
     * Thien, Steve J. (1979). A Flow Diagram for Teaching
       Texture-by-Feel Analysis. Journal of Agronomic Education 8:54-55.
-      doi: {Thien1979}
+      doi: `10.2134/jae.1979.0054 <https://dx.doi.org/10.2134/jae.1979.0054>`__
     """
 
     def __init__(self, **kwargs):
@@ -794,12 +794,12 @@ class QAP(PolygonClassifier):
     * Streckeisen, A. (1974). Classification and nomenclature of plutonic
       rocks: recommendations of the IUGS subcommission on the systematics
       of Igneous Rocks. Geol Rundsch 63, 773-786.
-      doi: {Streckeisen1974}
+      doi: `10.1007/BF01820841 <https://dx.doi.org/10.1007/BF01820841>`__
     * Le Maitre,R.W. (2002). Igneous Rocks: A Classification and Glossary
       of Terms : Recommendations of International Union of Geological
       Sciences Subcommission on the Systematics of Igneous Rocks.
       Cambridge University Press, 236pp
-      doi: {LeMaitre2002}
+      doi: `10.1017/CBO9780511535581 <https://dx.doi.org/10.1017/CBO9780511535581>`__
     """
 
     def __init__(self, **kwargs):
@@ -988,7 +988,7 @@ class Pettijohn(PolygonClassifier):
     -----------
     * Pettijohn, F. J., Potter, P. E. and Siever, R. (1973).
       Sand  and Sandstone. New York, Springer-Verlag. 618p.
-      doi: {Pettijohn1973}
+      doi: `10.1007/978-1-4615-9974-6 <https://dx.doi.org/10.1007/978-1-4615-9974-6>`__
     """
 
     def __init__(self, **kwargs):
@@ -1025,7 +1025,7 @@ class Herron(PolygonClassifier):
       Geochemical classification of terrigenous sands and shales
       from core or log data.
       Journal of Sedimentary Research, 58(5), pp.820-829.
-      doi: {Herron1988}
+      doi: `10.1306/212F8E77-2B24-11D7-8648000102C1865D <https://dx.doi.org/10.1306/212F8E77-2B24-11D7-8648000102C1865D>`__
     """
 
     def __init__(self, **kwargs):
@@ -1070,15 +1070,15 @@ class Magnetite(PolygonClassifier):
     * Dupuis, C., Beaudoin, G. (2011).
       Discriminant diagrams for iron oxide trace element fingerprinting
       of mineral deposit types. Mineralium Deposita 46, 319-335.
-      doi: {DupuisBeaudoin2011}
+      doi: `10.1007/s00126-011-0334-y <https://dx.doi.org/10.1007/s00126-011-0334-y>`__
     * Nadoll, P. (2011).
       Geochemistry of magnetite from hydrothermal ore deposits and host rocks –
       Case studies from the Proterozoic Belt Supergroup, Cu-Mo-porphyry + skarn
       and Climax-Mo deposits in the western United States.
-      hdl: {Nadoll2011}
+      hdl: {hdl.handle.net/2292/7512} <https://hdl.handle.net/2292/7512>__
     * Nadoll, P., Angerer, T., Mauk, J. L., French, D., & Walshe, J. (2014).
       The chemistry of hydrothermal magnetite: A review. Ore Geology Reviews, 61, 1–32.
-      doi: {Nadoll2014}
+      doi: 10.1016/j.oregeorev.2013.12.013 <https://dx.doi.org/10.1016/j.oregeorev.2013.12.013>`__
     """
 
     models = ("TiV_CaAlMn", "TiV_NiCrMn")
@@ -1208,31 +1208,3 @@ class Magnetite(PolygonClassifier):
                         **subkwargs(kwargs, ax.annotate),
                     )
         return ax
-
-
-TAS.__doc__ = TAS.__doc__.format(
-    LeBas1992=sphinx_doi_link("10.1007/BF01160698"),
-    Middlemost1994=sphinx_doi_link("10.1016/0012-8252(94)90029-9"),
-    LeMaitre2002=sphinx_doi_link("10.1017/CBO9780511535581"),
-)
-USDASoilTexture.__doc__ = USDASoilTexture.__doc__.format(
-    Thien1979=sphinx_doi_link("10.2134/jae.1979.0054")
-)
-QAP.__doc__ = QAP.__doc__.format(
-    Streckeisen1974=sphinx_doi_link("10.1007/BF01820841"),
-    LeMaitre2002=sphinx_doi_link("10.1017/CBO9780511535581"),
-)
-Pettijohn.__doc__ = Pettijohn.__doc__.format(
-    Pettijohn1973=sphinx_doi_link("10.1007/978-1-4615-9974-6"),
-)
-Herron.__doc__ = Herron.__doc__.format(
-    Herron1988=sphinx_doi_link("10.1306/212F8E77-2B24-11D7-8648000102C1865D"),
-)
-AIOCG.__doc__ = AIOCG.__doc__.format(
-    Montreuil2013=sphinx_doi_link("10.1144/geochem2011-101")
-)
-Magnetite.__doc__ = Magnetite.__doc__.format(
-    DupuisBeaudoin2011=sphinx_doi_link("10.1007/s00126-011-0334-y"),
-    Nadoll2011="{hdl} <https://hdl.handle.net/2292/7512>__",
-    Nadoll2014=sphinx_doi_link("10.1016/j.oregeorev.2013.12.013"),
-)

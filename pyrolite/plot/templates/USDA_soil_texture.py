@@ -2,7 +2,6 @@ import matplotlib.axes
 
 from ...util.classification import USDASoilTexture as USDAclassifier
 from ...util.log import Handle
-from ...util.meta import sphinx_doi_link
 from ...util.plot.axes import init_axes
 
 logger = Handle(__name__)
@@ -37,15 +36,10 @@ def USDASoilTexture(
       USDA Handbook 18. Government Printing Office, Washington, D.C.
     * Thien, Steve J. (1979). A Flow Diagram for Teaching
       Texture-by-Feel Analysis. Journal of Agronomic Education 8:54-55.
-      doi: {Thien1979}
+      doi: `10.2134/jae.1979.0054 <https://dx.doi.org/10.2134/jae.1979.0054>`__
     """
     ax = init_axes(ax=ax, projection="ternary", **kwargs)
 
     clf = USDAclassifier()
     ax = clf.add_to_axes(ax=ax, color=color, add_labels=add_labels, **kwargs)
     return ax
-
-
-USDASoilTexture.__doc__ = USDASoilTexture.__doc__.format(
-    Thien1979=sphinx_doi_link("10.2134/jae.1979.0054")
-)

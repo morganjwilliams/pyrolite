@@ -1,13 +1,13 @@
 """
-These data module provides small toy data sets are from [#ref_1]_. As some of these
+These data module provides small toy data sets are from Aitchison (1984). As some of these
 compositions were not fully closed, each has been renormalised to 100% over the
 parameters "A" to "E".
 
 References
 -----------
-.. [#ref_1] Aitchison J. (1984) The statistical analysis of geochemical compositions.
-       Journal of the International Association for Mathematical Geology 16, 531-564.
-       doi: {aitchison1984}
+* Aitchison J. (1984) The statistical analysis of geochemical compositions.
+  Journal of the International Association for Mathematical Geology 16, 531-564.
+  doi: `10.1007/BF01029316 <https://dx.doi.org/10.1007/BF01029316>`__
 """
 
 import logging
@@ -15,11 +15,8 @@ import logging
 import pandas as pd
 
 from ...comp.codata import renormalise
-from ...util.meta import pyrolite_datafolder, sphinx_doi_link
+from ...util.meta import pyrolite_datafolder
 from ...util.text import titlecase
-
-__doc__ = __doc__.format(aitchison1984=sphinx_doi_link("10.1007/BF01029316"))
-__doc__ = str(__doc__).replace("ref", __name__)
 
 logging.getLogger(__name__).addHandler(logging.NullHandler())
 logger = logging.getLogger(__name__)

@@ -2,7 +2,6 @@ import matplotlib.axes
 
 from ...util.classification import Magnetite as MagnetiteClassifier
 from ...util.log import Handle
-from ...util.meta import sphinx_doi_link
 from ...util.plot.axes import init_axes
 
 logger = Handle(__name__)
@@ -42,15 +41,15 @@ def Magnetite(
     * Dupuis, C., Beaudoin, G. (2011).
       Discriminant diagrams for iron oxide trace element fingerprinting
       of mineral deposit types. Mineralium Deposita 46, 319-335.
-      doi: {DupuisBeaudoin2011}
+      doi: `10.1007/s00126-011-0334-y <https://dx.doi.org/10.1007/s00126-011-0334-y>`__
     * Nadoll, P. (2011).
       Geochemistry of magnetite from hydrothermal ore deposits and host rocks –
       Case studies from the Proterozoic Belt Supergroup, Cu-Mo-porphyry + skarn
       and Climax-Mo deposits in the western United States.
-      hdl: {Nadoll2011}
+      hdl: {hdl.handle.net/2292/7512} <https://hdl.handle.net/2292/7512>__
     * Nadoll, P., Angerer, T., Mauk, J. L., French, D., & Walshe, J. (2014).
       The chemistry of hydrothermal magnetite: A review. Ore Geology Reviews, 61, 1–32.
-      doi: {Nadoll2014}
+      doi: 10.1016/j.oregeorev.2013.12.013 <https://dx.doi.org/10.1016/j.oregeorev.2013.12.013>`__
     """
     ax = init_axes(ax=ax, logx=True, logy=True, **kwargs)
 
@@ -62,10 +61,3 @@ def Magnetite(
     if relim:
         ax.set(xlim=clf.lims["xlim"], ylim=clf.lims["ylim"])
     return ax
-
-
-Magnetite.__doc__ = Magnetite.__doc__.format(
-    DupuisBeaudoin2011=sphinx_doi_link("10.1007/s00126-011-0334-y"),
-    Nadoll2011="{hdl} <https://hdl.handle.net/2292/7512>__",
-    Nadoll2014=sphinx_doi_link("10.1016/j.oregeorev.2013.12.013"),
-)

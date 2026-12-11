@@ -4,7 +4,6 @@ import numpy as np
 from ...util.classification import Herron as Herronclassifier
 from ...util.classification import Pettijohn as PJclassifier
 from ...util.log import Handle
-from ...util.meta import sphinx_doi_link
 from ...util.plot.axes import init_axes
 
 logger = Handle(__name__)
@@ -42,7 +41,7 @@ def Pettijohn(
     -----------
     * Pettijohn, F. J., Potter, P. E. and Siever, R. (1973).
       Sand  and Sandstone. New York, Springer-Verlag. 618p.
-      doi: {Pettijohn1973}
+      doi: `10.1007/978-1-4615-9974-6 <https://dx.doi.org/10.1007/978-1-4615-9974-6>`__
 
     """
     PJ_xlim, PJ_ylim = (0, 2.5), (-1.5, 1)
@@ -100,7 +99,7 @@ def Herron(
     -----------
     * Herron, M.M. (1988). Geochemical classification of terrigenous sands and shales
       from core or log data. Journal of Sedimentary Research, 58(5), pp.820-829.
-      doi: {Herron1988}
+      doi: `10.1306/212F8E77-2B24-11D7-8648000102C1865D <https://dx.doi.org/10.1306/212F8E77-2B24-11D7-8648000102C1865D>`__
 
     """
     Herron_xlim, Herron_ylim = (0, 2.5), (-1.5, 2)
@@ -124,11 +123,3 @@ def Herron(
         ax.set_xlim(xlim)
         ax.set_ylim(ylim)
     return ax
-
-
-Pettijohn.__doc__ = Pettijohn.__doc__.format(
-    Pettijohn1973=sphinx_doi_link("10.1007/978-1-4615-9974-6"),
-)
-Herron.__doc__ = Herron.__doc__.format(
-    Herron1988=sphinx_doi_link("10.1306/212F8E77-2B24-11D7-8648000102C1865D"),
-)

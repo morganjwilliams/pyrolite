@@ -4,7 +4,7 @@ import numpy as np
 
 from ...geochem.norm import get_reference_composition
 from ...util.log import Handle
-from ...util.meta import sphinx_doi_link, subkwargs
+from ...util.meta import subkwargs
 from .components import GeometryCollection, Linear2D, LogLinear2D, Point
 
 logger = Handle(__name__)
@@ -33,7 +33,7 @@ def pearceThNbYb(
     * Pearce J. A. (2008) Geochemical fingerprinting of oceanic basalts
       with applications to ophiolite classification and the search for
       Archean oceanic crust. Lithos 100, 14-48.
-      doi: {pearce2008}
+      doi: `10.1016/j.lithos.2007.06.016 <https://dx.doi.org/10.1016/j.lithos.2007.06.016>`__
 
     Returns
     -------
@@ -97,7 +97,7 @@ def pearceTiNbYb(
     * Pearce J. A. (2008) Geochemical fingerprinting of oceanic basalts
       with applications to ophiolite classification and the search for
       Archean oceanic crust. Lithos 100, 14-48.
-      doi: {pearce2008}
+      doi: `10.1016/j.lithos.2007.06.016 <https://dx.doi.org/10.1016/j.lithos.2007.06.016>`__
 
     Returns
     -------
@@ -149,11 +149,3 @@ def pearceTiNbYb(
         ax.set_xlim(xlim)
         ax.set_ylim(ylim)
     return ax
-
-
-pearceThNbYb.__doc__ = pearceThNbYb.__doc__.format(
-    pearce2008=sphinx_doi_link("10.1016/j.lithos.2007.06.016")
-)
-pearceTiNbYb__doc__ = pearceTiNbYb.__doc__.format(
-    pearce2008=sphinx_doi_link("10.1016/j.lithos.2007.06.016")
-)

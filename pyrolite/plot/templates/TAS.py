@@ -3,7 +3,6 @@ import numpy as np
 
 from ...util.classification import TAS as TASclassifier
 from ...util.log import Handle
-from ...util.meta import sphinx_doi_link
 from ...util.plot.axes import init_axes
 
 logger = Handle(__name__)
@@ -47,12 +46,12 @@ def TAS(
     * Middlemost, E. A. K. (1994).
       Naming materials in the magma/igneous rock system.
       Earth-Science Reviews, 37(3), 215-224.
-      doi: {Middlemost1994}
+      doi: `10.1016/0012-8252(94)90029-9 <https://dx.doi.org/10.1016/0012-8252(94)90029-9>`__
     * Le Bas, M.J., Le Maitre, R.W., Woolley, A.R. (1992).
       The construction of the Total Alkali-Silica chemical
       classification of volcanic rocks.
       Mineralogy and Petrology 46, 1-22.
-      doi: {LeBas1992}
+      doi: `10.1007/BF01160698 <https://dx.doi.org/10.1007/BF01160698>`__
 
     """
     TAS_xlim, TAS_ylim = (30, 90), (0, 20)
@@ -76,9 +75,3 @@ def TAS(
         ax.set_xlim(xlim)
         ax.set_ylim(ylim)
     return ax
-
-
-TAS.__doc__ = TAS.__doc__.format(
-    LeBas1992=sphinx_doi_link("10.1007/BF01160698"),
-    Middlemost1994=sphinx_doi_link("10.1016/0012-8252(94)90029-9"),
-)
