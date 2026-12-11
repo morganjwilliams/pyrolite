@@ -93,13 +93,13 @@ plt.show()
 #
 #   Dupuis, C., Beaudoin, G. (2011). Discriminant diagrams for iron oxide trace element fingerprinting of
 #   mineral deposit types. Mineralium Deposita 46, 319-335.
-#   `doi: 10.1007/s00126-011-0334-y <https://doi.org/10.1007/s00126-011-0334-y>`__.
+#   doi: `10.1007/s00126-011-0334-y <https://doi.org/10.1007/s00126-011-0334-y>`__.
 #
-#   Nadoll, P. (2011). Geochemistry of magnetite from hydrothermal ore deposits and host rocks –
+#   Nadoll, P. (2011). Geochemistry of magnetite from hydrothermal ore deposits and host rocks -
 #   Case studies from the Proterozoic Belt Supergroup, Cu-Mo-porphyry + skarn and Climax-Mo deposits
 #   in the western United States.
-#   `hdl: hdl.handle.net/2292/7512 <https://hdl.handle.net/2292/7512>`__.
+#   hdl: `hdl.handle.net/2292/7512 <https://hdl.handle.net/2292/7512>`__.
 #
 #   Nadoll, P., Angerer, T., Mauk, J. L., French, D., & Walshe, J. (2014). The chemistry of hydrothermal
-#   magnetite: A review. Ore Geology Reviews, 61, 1–32.
-#   `doi: 10.1016/j.oregeorev.2013.12.013 <https://doi.org/10.1016/j.oregeorev.2013.12.013>`__.
+#   magnetite: A review. Ore Geology Reviews, 61, 1-32.
+#   doi: `10.1016/j.oregeorev.2013.12.013 <https://doi.org/10.1016/j.oregeorev.2013.12.013>`__.

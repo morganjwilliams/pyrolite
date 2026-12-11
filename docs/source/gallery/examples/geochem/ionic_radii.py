@@ -72,11 +72,11 @@ plt.show()
 # .. [Shannon1976] Shannon RD (1976). Revised effective ionic radii and systematic
 #         studies of interatomic distances in halides and chalcogenides.
 #         Acta Crystallographica Section A 32:751–767.
-#         `doi: 10.1107/S0567739476001551 <https://doi.org/10.1107/S0567739476001551>`__.
+#         doi: `10.1107/S0567739476001551 <https://doi.org/10.1107/S0567739476001551>`__.
 # .. [WhittakerMuntus1970] Whittaker, E.J.W., Muntus, R., 1970.
 #        Ionic radii for use in geochemistry.
 #        Geochimica et Cosmochimica Acta 34, 945–956.
-#        `doi: 10.1016/0016-7037(70)90077-3 <https://doi.org/10.1016/0016-7037(70)90077-3>`__.
+#        doi: `10.1016/0016-7037(70)90077-3 <https://doi.org/10.1016/0016-7037(70)90077-3>`__.
 # .. [Pauling1960] Pauling, L., 1960. The Nature of the Chemical Bond.
 #         Cornell University Press, Ithaca, NY.
 #

@@ -236,7 +236,7 @@ def AIOCG_xy(df: pd.DataFrame) -> tuple[pd.Series, pd.Series]:
       Compositional data analysis of hydrothermal alteration in IOCG systems,
       Great Bear magmatic zone, Canada: to each alteration type its own geochemical signature.
       Geochemistry: Exploration, Environment, Analysis, 13 (4):229-247.
-      doi: `<https://dx.doi.org/10.1144/geochem2011-101>`__
+      doi: `10.1144/geochem2011-101 <https://dx.doi.org/10.1144/geochem2011-101>`__
     """
     df["(2Ca+5Fe+2Mn)+(2Ca+5Fe+2Mn+Mg+Si)"] = (2 * df.Ca + 5 * df.Fe + 2 * df.Mn) / (
         2 * df.Ca + 5 * df.Fe + 2 * df.Mn + df.Mg + df.Si

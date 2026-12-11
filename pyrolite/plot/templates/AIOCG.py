@@ -38,7 +38,7 @@ def AIOCG(
       Compositional data analysis of hydrothermal alteration in IOCG systems,
       Great Bear magmatic zone, Canada: to each alteration type its own geochemical signature.
       Geochemistry: Exploration, Environment, Analysis, 13 (4):229-247.
-      doi: `<https://dx.doi.org/10.1144/geochem2011-101>`__
+      doi: `10.1144/geochem2011-101 <https://dx.doi.org/10.1144/geochem2011-101>`__
     """
     ax = init_axes(ax=ax, **kwargs)
 
