@@ -79,7 +79,7 @@ def strain_coefficient(
         The strain coefficent :math:`e^{\frac{-\Delta G_{strain}}{RT}}`.
 
     Notes
-    ------
+    -----
 
     The lattice strain model relates changes in paritioning to differences in
     ionic radii for ions of a given cationic charge, and for a for a specific site
@@ -106,11 +106,9 @@ def strain_coefficient(
 
     .. math::
 
-        \begin{align}
         K_j &= e^{\frac{-\Delta G_0 -\Delta G_{strain}}{RT}}\\
             &= e^{\frac{-\Delta G_0}{RT}} \cdot e^{\frac{-\Delta G_{strain}}{RT}}\\
             &= K_0 \cdot e^{\frac{-\Delta G_{strain}}{RT}}\\
-        \end{align}
 
     The model assumes that the crystal is elastically isotropic.
 
@@ -131,7 +129,7 @@ def strain_coefficient(
 def youngs_modulus_approximation(z: int, r: float) -> float:
     r"""
     Young's modulus approximation for cationic sites in silicates
-    and oxides [#ref_1]_ [#ref_2]_ [#ref_3]_.4
+    and oxides [#ref_1]_ [#ref_2]_ [#ref_3]_.
 
     Parameters
     ----------
@@ -146,7 +144,7 @@ def youngs_modulus_approximation(z: int, r: float) -> float:
         Young's modulus for the cationic site, in Pascals (Pa).
 
     Notes
-    ------
+    -----
     The bulk modulus :math:`K` for an an ionic crystal is esimated using [#ref_1]_:
 
     .. math::
@@ -177,10 +175,9 @@ def youngs_modulus_approximation(z: int, r: float) -> float:
 
     .. math::
 
-        \begin{align}
-            E &\approx 1.5 K\\
-            E &\approx 1025 Z_c d^{-3}
-        \end{align}
+        E &\approx 1.5 K\\
+          &\approx 1025 Z_c d^{-3}\\
+
     """
     assert (z is not None) and (r is not None), (
         "Need charge and radii to approximate Young's Modulus"
@@ -269,14 +266,14 @@ __doc__ = str(__doc__).replace("ref", __name__)
 # add references for the lattice strain model, needs to be done here due to nested {}
 # in the math blocks
 sc_ref = r"""References
-    ----------
-    .. [#ref_1] Brice, J.C., 1975. Some thermodynamic aspects of the growth of strained crystals.
-            Journal of Crystal Growth 28, 249-253.
-            doi: {brice1975}
-    .. [#ref_2] Blundy, J., Wood, B., 1994. Prediction of crystal-melt partition coefficients from elastic moduli.
-            Nature 372, 452.
-            doi: {blundy1994}
-    """.format(
+----------
+.. [#ref_1] Brice, J.C., 1975. Some thermodynamic aspects of the growth of strained crystals.
+        Journal of Crystal Growth 28, 249-253.
+        doi: {brice1975}
+.. [#ref_2] Blundy, J., Wood, B., 1994. Prediction of crystal-melt partition coefficients from elastic moduli.
+        Nature 372, 452.
+        doi: {blundy1994}
+""".format(
     brice1975=sphinx_doi_link("10.1016/0022-0248(75)90241-9"),
     blundy1994=sphinx_doi_link("10.1038/372452a0"),
 )
@@ -286,19 +283,19 @@ sc_ref = sc_ref.replace(
 strain_coefficient.__doc__ = strain_coefficient.__doc__ + sc_ref
 
 bm_ref = r"""References
-    -----------
-        .. [#ref_1] Anderson, D.L., Anderson, O.L., 1970.
-                Brief report: The bulk modulus-volume relationship for oxides.
-                Journal of Geophysical Research (1896-1977) 75, 3494-3500.
-                doi: {anderson1970}
-        .. [#ref_2] Hazen, R.M., Finger, L.W., 1979. Bulk modulus—volume relationship for
-                cation-anion polyhedra. Journal of Geophysical Research: Solid Earth 84,
-                6723-6728.
-                doi: {hazen1979}
-        .. [#ref_3] Wood, B.J., Blundy, J.D., 2014. Trace Element Partitioning: The Influences of Ionic
-                Radius, Cation Charge, Pressure, and Temperature. Treatise on Geochemistry
-                (Second Edition) 3, 421-448.
-                doi: {wood2014}
+-----------
+    .. [#ref_1] Anderson, D.L., Anderson, O.L., 1970.
+            Brief report: The bulk modulus-volume relationship for oxides.
+            Journal of Geophysical Research (1896-1977) 75, 3494-3500.
+            doi: {anderson1970}
+    .. [#ref_2] Hazen, R.M., Finger, L.W., 1979. Bulk modulus—volume relationship for
+            cation-anion polyhedra. Journal of Geophysical Research: Solid Earth 84,
+            6723-6728.
+            doi: {hazen1979}
+    .. [#ref_3] Wood, B.J., Blundy, J.D., 2014. Trace Element Partitioning: The Influences of Ionic
+            Radius, Cation Charge, Pressure, and Temperature. Treatise on Geochemistry
+            (Second Edition) 3, 421-448.
+            doi: {wood2014}
     """.format(
     anderson1970=sphinx_doi_link("10.1029/JB075i017p03494"),
     hazen1979=sphinx_doi_link("10.1029/JB084iB12p06723"),

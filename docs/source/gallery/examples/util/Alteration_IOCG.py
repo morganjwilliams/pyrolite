@@ -1,6 +1,6 @@
 """
 Alteration IOCG (Iron-oxide Copper Gold) Classifier
-====================
+===================================================
 
 IOCG alteration discrimination diagram for main IOCG alteration types (Na, Ca-Fe, K-Fe and K)
 from Montreuil et al. (2013).

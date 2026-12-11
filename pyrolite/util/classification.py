@@ -469,12 +469,13 @@ class AIOCG(PolygonClassifier):
             yx_scaling = (p[1][1] - p[0][1]) / (p[1][0] - p[0][0]) * scale_factor
 
         rescale_by = 1.0
-        if axes_scale is not None:  # rescale polygons to fit ax
-            if not np.isclose(self.default_scale, axes_scale):
-                rescale_by = axes_scale / self.default_scale
+        if (axes_scale is not None) and not np.isclose(
+            self.default_scale, axes_scale
+        ):  # rescale polygons to fit ax
+            rescale_by = axes_scale / self.default_scale
 
         if add_labels:
-            for k, cfg in self.fields.items():
+            for cfg in self.fields.values():
                 if cfg["poly"]:
                     verts = np.array(_read_poly(cfg["poly"])) * rescale_by
                     _poly = matplotlib.patches.Polygon(verts)
@@ -505,11 +506,11 @@ class AIOCG(PolygonClassifier):
                 clip_on=False,
             )
 
-            akw = dict(
-                textcoords="offset points",
-                fontsize=kwargs.get("fontsize", 9) - 2,
-                annotation_clip=False,
-            )
+            akw = {
+                "textcoords": "offset points",
+                "fontsize": kwargs.get("fontsize", 9) - 2,
+                "annotation_clip": False,
+            }
             ax.annotate(
                 "Actinolite",
                 m["Actinolite"],

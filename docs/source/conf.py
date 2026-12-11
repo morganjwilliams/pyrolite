@@ -41,6 +41,7 @@ version = re.findall(r"^[\d]*.[\d]*.[\d]*", pyrolite.__version__)[0]
 extensions = [
     "sphinx_book_theme",
     "sphinx.ext.autodoc",
+    "sphinx.ext.autosummary",
     "sphinx.ext.doctest",
     "sphinx.ext.todo",
     "sphinx.ext.coverage",
