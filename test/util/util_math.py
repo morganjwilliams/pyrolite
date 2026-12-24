@@ -82,6 +82,21 @@ class TestIndexesRanges(unittest.TestCase):
         self.assertTrue(np.isclose(rng[0], self.x.min()))
         self.assertTrue(np.isclose(rng[1], self.x.max()))
 
+    def test_linrng_expansion(self):
+        # positive values are scaled away from the data
+        rng = linrng_(self.x, exp=0.1)
+        self.assertTrue(np.allclose(rng, (0.9, 11.0)))
+
+    def test_linrng_expansion_negative(self):
+        # the expanded range should always contain the data
+        for v in [[-10.0, 10.0], [-10.0, -1.0], [-5.0, 0.0]]:
+            with self.subTest(v=v):
+                vmin, vmax = linrng_(v, exp=0.1)
+                self.assertTrue(vmin < min(v) or min(v) == 0)
+                self.assertTrue(vmax > max(v) or max(v) == 0)
+        self.assertTrue(np.allclose(linrng_([-10.0, 10.0], exp=0.1), (-11.0, 11.0)))
+        self.assertTrue(np.allclose(linrng_([-10.0, -1.0], exp=0.1), (-11.0, -0.9)))
+
 
 class TestGridFromRanges(unittest.TestCase):
     def setUp(self):

@@ -253,7 +253,9 @@ def linrng_(v: list[float] | np.ndarray, exp: float = 0.0) -> tuple[float, float
     """
     v = np.array(v)
     u = v[np.isfinite(v)]
-    return (np.nanmin(u) * (1.0 - exp), np.nanmax(u) * (1.0 + exp))
+    vmin, vmax = np.nanmin(u), np.nanmax(u)
+    # expand away from the data; scaling a negative limit moves it the wrong way
+    return (vmin - exp * np.abs(vmin), vmax + exp * np.abs(vmax))
 
 
 def isclose(
