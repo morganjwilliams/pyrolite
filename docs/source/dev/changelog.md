@@ -10,7 +10,7 @@ If you're keen to check something out before its released, you can use a
 [development install](./development.md#development-installation) .
 :::
 
-
+- **Bugfix**: {func}`pyrolite.util.math.linrng_` now expands the range away from the data for negative values. Density plot grids built from data below zero (e.g. log-ratios) were previously smaller than the data.
 
 ## [v0.3.10]
 

@@ -8,6 +8,7 @@ from numpy.random import multivariate_normal
 
 from pyrolite.comp.codata import ALR, ILR, inverse_ALR, inverse_ILR
 from pyrolite.plot.density import density
+from pyrolite.plot.density.grid import DensityGrid
 from pyrolite.plot.density.ternary import ternary_heatmap
 from pyrolite.util.skl.transform import ALRTransform, ILRTransform
 
@@ -117,6 +118,22 @@ class TestDensityplot(unittest.TestCase):
 
     def tearDown(self):
         plt.close("all")
+
+
+class TestDensityGrid(unittest.TestCase):
+    def test_extent_covers_negative_data(self):
+        # e.g. log-ratios, where some or all of the values are below zero
+        x = np.linspace(-10.0, -1.0, 50)
+        y = np.linspace(-5.0, 5.0, 50)
+        grid = DensityGrid(x, y, bins=10)
+        xmin, xmax, ymin, ymax = grid.get_extent()
+        self.assertTrue(xmin < x.min() and xmax > x.max())
+        self.assertTrue(ymin < y.min() and ymax > y.max())
+
+    def test_extent_positive_data(self):
+        x = np.linspace(1.0, 10.0, 50)
+        grid = DensityGrid(x, x, bins=10)
+        self.assertTrue(np.allclose(grid.get_extent(), (0.9, 11.0, 0.9, 11.0)))
 
 
 class TestTernaryHeatmap(unittest.TestCase):
