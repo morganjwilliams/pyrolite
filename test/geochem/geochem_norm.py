@@ -63,6 +63,27 @@ class TestGetReferenceComposition(unittest.TestCase):
         self.assertIsInstance(out, Composition)
 
 
+    def test_published_values(self):
+        """Check values which can be read directly from the cited tables."""
+        for name, expected in {
+            "GLOSS2_P2014": {"Zr": 128.5, "Ba": 786.2, "La": 29.1},
+            "D-DMM_WH2005": {"Rb": 0.02, "Nd": 0.483, "Sr": 6.092},
+            "E-DMM_WH2005": {"Rb": 0.108, "Nd": 0.703, "Sr": 9.718},
+            "Chondrite_MS95": {"N": 3180, "P": 1080},
+            "EMORB_Gale2013": {"Y": 26.6, "Zr": 110.1},
+            "MCC_RG2014": {"B": 17, "Cr": 76, "Ta": 0.6},
+            "BCC_RG2003": {"N": 56},
+            "BCC_RG2014": {"N": 56},
+            "LCC_RG2003": {"N": 34},
+            "LCC_RG2014": {"N": 34},
+            "UCC_RG2014": {"N": 83},
+        }.items():
+            composition = get_reference_composition(name)
+            for var, value in expected.items():
+                with self.subTest(name=name, var=var):
+                    self.assertAlmostEqual(float(composition[var]), value)
+
+
 class TestUpdateReferenceDataBase(unittest.TestCase):
     def test_default(self):
         update_database()

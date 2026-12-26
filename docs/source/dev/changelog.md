@@ -10,6 +10,10 @@ If you're keen to check something out before its released, you can use a
 [development install](./development.md#development-installation) .
 :::
 
+- **Bugfix**: Corrected values in the reference compositions `GLOSS2_P2014`,
+  `D-DMM_WH2005`, `E-DMM_WH2005`, `Chondrite_MS95`, `EMORB_Gale2013`, `MCC_RG2014`,
+  `BCC_RG2003`, `BCC_RG2014`, `LCC_RG2003`, `LCC_RG2014` and `UCC_RG2014` to match
+  the cited tables.
 
 
 ## [v0.3.10]
