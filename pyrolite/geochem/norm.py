@@ -165,7 +165,7 @@ class Composition:
         """
         scales: pd.Series = self.units.apply(scale, target_unit=to).astype(float)
         self.comp *= scales
-        self.units = pd.Series([to] * len(self.units))
+        self.units = pd.Series(to, index=self.units.index)
         return self
 
     def describe(self, verbose: bool = True, **kwargs) -> str:

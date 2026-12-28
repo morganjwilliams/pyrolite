@@ -1,6 +1,8 @@
 import unittest
 from pathlib import Path
 
+import pandas as pd
+
 from pyrolite.geochem.norm import (
     Composition,
     __dbfile__,
@@ -39,6 +41,20 @@ class TestComposition(unittest.TestCase):
         C = Composition(self.filename)
         s = repr(C)
         self.assertIn("Composition(", s)
+
+    def test_reuse_reference_after_unit_conversion(self):
+        reference = Composition(
+            {"value": {"La": 2.0, "SiO2": 5.0}, "units": {"La": "ppm", "SiO2": "wt%"}}
+        ).set_units("ppm")
+        sample = pd.Series({"La": 6.0, "SiO2": 100_000.0})
+
+        normalized = sample.pyrochem.normalize_to(reference, units="ppm")
+
+        self.assertAlmostEqual(normalized["La"], 3.0)
+        self.assertAlmostEqual(normalized["SiO2"], 2.0)
+        self.assertAlmostEqual(reference.set_units("wt%")["La"], 0.0002)
+        self.assertAlmostEqual(reference["SiO2"], 5.0)
+        self.assertEqual(reference.units.to_dict(), {"La": "wt%", "SiO2": "wt%"})
 
 
 class TestGetReferenceFiles(unittest.TestCase):

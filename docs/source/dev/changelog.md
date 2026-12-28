@@ -10,6 +10,8 @@ If you're keen to check something out before its released, you can use a
 [development install](./development.md#development-installation) .
 :::
 
+- **Bugfix**: {func}`pyrolite.geochem.norm.Composition.set_units` now preserves
+  component labels so a reference composition can be converted more than once.
 
 
 ## [v0.3.10]
